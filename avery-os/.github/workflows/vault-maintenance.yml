@@ -1,0 +1,34 @@
+# Move this file to the repo root's .github/workflows/ when Avery OS becomes its own repo.
+name: vault-maintenance
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays 13:17 UTC: weekly stale/duplicate report
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Vault lint
+        run: python3 scripts/vault_lint.py
+      - name: Index is up to date
+        run: |
+          python3 scripts/vault_lint.py --index
+          git diff --exit-code 01_Projects/_PROJECT_INDEX.md || (echo "Run: python3 scripts/vault_lint.py --index" && exit 1)
+      - name: Weekly brief artifact
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/vault_lint.py --brief > weekly-brief.md
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        with: { name: weekly-brief, path: weekly-brief.md }
