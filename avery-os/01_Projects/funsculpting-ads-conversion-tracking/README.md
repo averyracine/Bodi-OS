@@ -61,6 +61,7 @@ WordPress (Kadence + Elementor + WPCode) → WPCode footer snippet (page-scoped 
 ## 8. Known issues / risks
 - Calendly links only convert to popups once `widget.js` loads; an early click falls back to a normal link, and no conversion is recorded for that click.
 - The financing conversion measures intent only.
+- ⚠️ (found 2026-11-29) The snippet matches `calendly.com/inspiredsurgical` links, but the current booking link is `/practice-growth-call`. Check which account/slug the page's CTAs use now, or `demo_booked` may never fire. See [[claims-and-numbers]] § Booking links.
 
 ## 9. Relevant resources
 - Repo: `averyracine/Bodi-OS` → `marketing/funsculpting-conversion-tracking/` (README, `gtm-config.md`, `wpcode-funsculpting-footer.html`, `COWORK-HANDOFF.md`)

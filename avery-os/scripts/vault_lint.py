@@ -143,7 +143,7 @@ def lint(notes):
         body = FM.sub("", text, count=1)
         nocode = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", text, flags=re.S))
         for target in WIKILINK.findall(nocode):
-            t = target.strip().lower().removesuffix(".md")
+            t = target.strip().rstrip("\\").lower().removesuffix(".md")
             if t and t not in all_targets and Path(t).name not in stems:
                 warnings.append(f"{rel}: broken link [[{target}]]")
         # secrets
@@ -188,7 +188,9 @@ def projects(notes):
 
 def quickread(text: str) -> str:
     m = re.search(r"^> \*\*Agent quick-read[^*]*\*\*\s*(.+)$", text, re.M)
-    return (m.group(1).strip() if m else "")[:220]
+    txt = m.group(1).strip() if m else ""
+    txt = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", r"\1", txt).replace("|", "/")
+    return txt if len(txt) <= 220 else txt[:217].rsplit(" ", 1)[0] + "…"
 
 
 def write_index(notes):
@@ -223,7 +225,7 @@ def brief(notes):
     print("## Active projects")
     for r in rows:
         print(f"- **{r.get('title')}** ({r.get('status')}, {r.get('priority')}): {quickread(r['text'])}")
-        open_tasks = re.findall(r"^- \[ \] (P0.*)$", r["text"], re.M)
+        open_tasks = [t.replace("**", "") for t in re.findall(r"^- \[ \] (\*{0,2}P0.*)$", r["text"], re.M)]
         for t in open_tasks[:5]:
             print(f"  - [ ] {t}")
     stale = [w for w in warnings if "STALE" in w]

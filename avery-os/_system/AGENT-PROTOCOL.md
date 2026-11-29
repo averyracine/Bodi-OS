@@ -13,7 +13,7 @@ Applies to every AI agent (Claude Code, Cowork, claude.ai, ChatGPT, Codex, Gemin
 ## A. Read path: load as little as possible
 1. **Read `00_Context/INDEX.md`** (about 1 page). It routes you.
 2. **Pick the project** from `01_Projects/_PROJECT_INDEX.md` using its `aliases` and `keywords` columns. If none fits, say so. Don't guess.
-3. **Read that project's `README.md` quick-read + "Current state" + "Agent handoff instructions"**, then `handoff.md`. Stop there unless the task needs more.
+3. **Read that project's `README.md` quick-read + "Current state" + "Agent handoff instructions"**, then `handoff.md` (if present). Stop there unless the task needs more.
 4. **Go deeper only on demand**: `decisions.md`, `log.md`, `07_Sources/source-registry.md` → the original Drive or repo file. Originals are authoritative over vault summaries.
 5. Read `00_Context/profile.md` / `working-style.md` only for writing, communication or prioritisation tasks.
 

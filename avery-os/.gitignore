@@ -1,0 +1,14 @@
+# Obsidian per-device state (commit only app.json, templates.json, core-plugins.json)
+.obsidian/workspace*
+.obsidian/cache
+.obsidian/plugins/*/data.json
+.obsidian/graph.json
+.trash/
+# never commit secrets or exports
+.env*
+*.pem
+*.key
+exports/
+*.csv
+*.xlsx
+.DS_Store
