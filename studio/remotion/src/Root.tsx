@@ -1,5 +1,6 @@
 import React from 'react';
-import {Composition} from 'remotion';
+import {Composition, Still} from 'remotion';
+import {Thumb} from './Thumbs';
 import {loadFonts} from './lib/fonts';
 import {Edit, editDuration, Shot, REGISTRY} from './lib/Edit';
 import type {Layer} from './lib/Type';
@@ -29,5 +30,11 @@ export const Root = () => (
     {[H, V].map((f) => comp(`NAM-15-${f.id}`, NAM.cut15, 'nam', f, 'audio/nam_15.wav'))}
     {[H, V].map((f) => comp(`ACC-Master-${f.id}`, ACC.master, 'accident', f, 'audio/acc_master.wav'))}
     {[H, V].map((f) => comp(`ACC-30-${f.id}`, ACC.cut30, 'accident', f, 'audio/acc_30.wav'))}
+    {[H, V].flatMap((f) => [
+      ['NAM-A', {film: 'nam', scene: 'reveal', at: 6.6, title: 'Not another machine.', kicker: 'FunSculpting'}],
+      ['NAM-B', {film: 'nam', scene: 'system', at: 14.4, title: 'The business around the machine.', kicker: 'FunSculpting', side: 'bottom'}],
+      ['ACC-A', {film: 'accident', scene: 'signal', at: 4.6, title: 'The Accident', kicker: 'The FunSculpting origin story', serif: true}],
+      ['ACC-B', {film: 'accident', scene: 'tray', at: 6.5, title: 'The Accident', kicker: 'The FunSculpting origin story', serif: true, side: 'bottom'}],
+    ].map(([k, p]: any) => <Still key={`Thumb-${k}-${f.id}`} id={`Thumb-${k}-${f.id}`} component={Thumb as any} width={f.w} height={f.h} defaultProps={p} />))}
   </>
 );
