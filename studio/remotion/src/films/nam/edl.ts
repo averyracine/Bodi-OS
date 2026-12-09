@@ -20,7 +20,7 @@ export const cut30 = (hook = 'A'): Shot[] => [
   hooks[hook],
   {scene: 'covered', dur: 3.9, props: {cut: true}},
   {scene: 'ignition', in: 0.6, dur: 2.4},
-  {scene: 'reveal', dur: 5.0},
+  {scene: 'reveal', in: 0.8, dur: 5.0},
   {scene: 'system', dur: 5.0, props: {mode: 'fast'}},
   {scene: 'economics', in: 1.1, dur: 4.2},
   {scene: 'revisited', in: 3.1, dur: 2.8},
