@@ -30,8 +30,16 @@ def log(*a):
     print(time.strftime('%H:%M:%S'), *a, flush=True)
 
 
-def sh(cmd, env=None, cwd=RM):
-    r = subprocess.run(cmd, cwd=cwd, env={**os.environ, **(env or {})}, capture_output=True, text=True)
+def sh(cmd, env=None, cwd=RM, timeout=None):
+    # own process group so a hung headless browser can be killed with its children
+    p = subprocess.Popen(cmd, cwd=cwd, env={**os.environ, **(env or {})}, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         text=True, start_new_session=True)
+    try:
+        out, err = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, 9); p.communicate()
+        raise TimeoutError(f'{cmd[:4]} stalled after {timeout}s')
+    r = subprocess.CompletedProcess(cmd, p.returncode, out, err)
     if r.returncode:
         raise RuntimeError(f'{cmd[:4]} failed:\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}')
     return r
@@ -51,8 +59,18 @@ def picture(comp, out, frames=None, workers=WORKERS):
     def job(i):
         if os.path.exists(parts[i]): return
         tmp = parts[i] + '.tmp.mp4'
-        sh(['npx', 'remotion', 'render', comp, tmp, f'--frames={edges[i]}-{edges[i + 1] - 1}', '--codec=h264', '--crf=12',
-            '--muted', '--concurrency=1', '--gl=swangle', '--timeout=180000', '--log=error'], env={'REMOTION_GL_SCALE': GL_SCALE})
+        cmd = ['npx', 'remotion', 'render', comp, tmp, f'--frames={edges[i]}-{edges[i + 1] - 1}', '--codec=h264', '--crf=12',
+               '--muted', '--concurrency=1', '--gl=swangle', '--timeout=180000', '--log=error']
+        # watchdog: SwiftShader occasionally deadlocks a browser (0% CPU forever); kill and retry the chunk
+        limit = 300 + 8 * (edges[i + 1] - edges[i])
+        for attempt in range(3):
+            try:
+                sh(cmd, env={'REMOTION_GL_SCALE': GL_SCALE}, timeout=limit); break
+            except TimeoutError as e:
+                log(f'chunk {i} of {comp}: {e}; retry {attempt + 1}')
+                if os.path.exists(tmp): os.remove(tmp)
+        else:
+            raise RuntimeError(f'chunk {i} of {comp} stalled 3 times')
         os.replace(tmp, parts[i])
 
     with ThreadPoolExecutor(k) as ex:
