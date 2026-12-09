@@ -64,11 +64,13 @@ export const Amplitude: React.FC<{t: number; energy?: number; whip?: number; err
           fragmentShader: `uniform float warm; varying vec3 vN; varying vec3 vV; varying float vD;
             void main(){ float f = 1.0 - abs(dot(vN, vV));
               float key = max(dot(vN, normalize(vec3(0.6, 0.7, 0.45))), 0.0);
-              vec3 body = vec3(0.035, 0.016, 0.005);
+              // translucent membrane: almost no body, a thin lit rim, a faint warm interior glow
               vec3 rim = mix(vec3(0.85, 0.62, 0.40), vec3(1.0, 0.58, 0.22), warm);
-              vec3 c = body + rim * (pow(f, 3.0) * 0.8 + key * 0.06) + rim * pow(key, 24.0) * 0.35;
-              c *= mix(1.0, 0.35, smoothstep(1.2, 3.2, vD));
+              float membrane = pow(f, 6.0) * 0.55 + pow(f, 2.0) * 0.05;
+              vec3 c = rim * (membrane + key * 0.018) + vec3(0.02, 0.008, 0.002) + rim * pow(key, 40.0) * 0.12;
+              c *= mix(1.0, 0.18, smoothstep(1.0, 3.0, vD));
               gl_FragColor = vec4(c, 1.0); }`,
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
         }),
         lobules.length);
       m.castShadow = false; m.receiveShadow = false; return m;
@@ -110,7 +112,7 @@ export const Amplitude: React.FC<{t: number; energy?: number; whip?: number; err
         <mesh position={[tip.x - 0.09, tip.y + 0.022, tip.z]} rotation={[0, 0, 0]}><boxGeometry args={[0.05, 0.012, 0.03]} /><meshStandardMaterial color={'#111'} /></mesh>
         {tissue && <primitive object={inst} />}
         {tissue && fibers.map((g, i) => (
-          <mesh key={i} geometry={g}><meshStandardMaterial color={'#f3e6d6'} roughness={0.6} transparent opacity={0.55} /></mesh>
+          <mesh key={i} geometry={g}><meshStandardMaterial color={'#f3e6d6'} roughness={0.6} transparent opacity={0.22} /></mesh>
         ))}
       </group>
     );

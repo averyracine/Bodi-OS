@@ -64,6 +64,16 @@ export const System: React.FC<{
   const mats = useMemo(() => pillars.map(() => pillarMat()), [pillars]);
   const angles = pillars.map((_, i) => THREE.MathUtils.degToRad(196 + (i * (344 - 196)) / (pillars.length - 1)));
   const ringP = Math.max(0, Math.min(1, (t - ringAt) / 1.4));
+  // soft pool of light on the floor so the device is grounded before the pillars arrive
+  const pool = useMemo(() => {
+    const n = 128, d = new Uint8Array(n * n * 4);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      const r = Math.hypot(x - n / 2 + 0.5, y - n / 2 + 0.5) / (n / 2);
+      const f = Math.max(0, 1 - r); const a = Math.round(255 * f * f * (3 - 2 * f));
+      const o = (y * n + x) * 4; d[o] = 255; d[o + 1] = 214; d[o + 2] = 170; d[o + 3] = a;
+    }
+    const tx = new THREE.DataTexture(d, n, n); tx.needsUpdate = true; return tx;
+  }, []);
   const ringGeo = useMemo(() => ({g: null as THREE.TorusGeometry | null}), []);
   ringGeo.g?.dispose();
   ringGeo.g = new THREE.TorusGeometry(R, 0.007, 8, 256, Math.max(0.0001, expoOut(ringP) * Math.PI * 2));
@@ -75,6 +85,10 @@ export const System: React.FC<{
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[30, 96]} />
         <meshStandardMaterial color={'#07090d'} roughness={0.22} metalness={0.6} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.003, 0]}>
+        <circleGeometry args={[3.6, 96]} />
+        <meshBasicMaterial map={pool} transparent opacity={0.06} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
       </mesh>
       <DeviceBillboard tex={deviceTex} height={1.35} exposure={deviceExposure} tint={'#fff4ea'} keyFromRight={0.35} />
       {pillars.map((name, i) => {
