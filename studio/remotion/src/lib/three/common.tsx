@@ -80,8 +80,11 @@ export const SettleRender: React.FC = () => {
   const f = useCurrentFrame();
   useEffect(() => {
     const h = delayRender('settle-r3f');
-    let raf = requestAnimationFrame(() => { advance(performance.now()); raf = requestAnimationFrame(() => { advance(performance.now()); continueRender(h); }); });
-    return () => { cancelAnimationFrame(raf); continueRender(h); };
+    // Effects of siblings (EffectComposer passes) have run by now: render synchronously, then once more on a
+    // macrotask for late-attached passes. rAF is avoided: headless Chrome throttles it heavily.
+    advance(performance.now());
+    const to = setTimeout(() => { advance(performance.now()); continueRender(h); }, 0);
+    return () => { clearTimeout(to); continueRender(h); };
   }, [f]);
   return null;
 };

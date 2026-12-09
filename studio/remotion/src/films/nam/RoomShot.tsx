@@ -1,12 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame, useVideoConfig, staticFile} from 'remotion';
-import {ThreeCanvas} from '@remotion/three';
-import * as THREE from 'three';
-import {CameraRig, SettleRender} from '../../lib/three/common';
+import {useVideoConfig} from 'remotion';
 import {TreatmentRoom} from '../../lib/three/TreatmentRoom';
-import {Post, StudioEnv} from '../../lib/three/Look';
-
-import {useTex} from '../../lib/three/Stage';
+import {Stage, useTex} from '../../lib/three/Stage';
 export const useDeviceTexture = () => useTex('img/device_plate.png');
 
 /** One reusable room camera. vertical frames tighter on the machine. */
@@ -27,16 +22,9 @@ export const RoomShot: React.FC<{cold: number; warm: number; covered?: boolean; 
       fov = vertical ? 50 : 34;
     }
     return (
-      <AbsoluteFill style={{background: '#000'}}>
-        <ThreeCanvas width={width} height={height} shadows gl={{antialias: true}}
-          onCreated={({gl}) => { gl.toneMapping = THREE.NoToneMapping; gl.shadowMap.type = THREE.PCFSoftShadowMap; }}>
-          <CameraRig pos={pos} target={target} fov={fov} />
-          <fog attach="fog" args={['#0a0c10', 6, 16]} />
-          <StudioEnv intensity={0.02 + warm * 0.1 + cold * 0.03} />
-          <TreatmentRoom cold={cold} warm={warm} covered={covered} deviceTex={tex} deviceLight={deviceLight} />
-          <Post bloom={0.45} ao focus={shot === 'wide' ? 4.7 : 2.9} focusRange={1.4} bokeh={4} />
-          <SettleRender />
-        </ThreeCanvas>
-      </AbsoluteFill>
+      <Stage cam={{pos, target, fov}} env={0.02 + warm * 0.1 + cold * 0.03} fog={['#0a0c10', 6, 16]} background="#000"
+        bloom={0.45} focus={shot === 'wide' ? 4.7 : 2.9} focusRange={1.4} bokeh={4}>
+        <TreatmentRoom cold={cold} warm={warm} covered={covered} deviceTex={tex} deviceLight={deviceLight} />
+      </Stage>
     );
   };

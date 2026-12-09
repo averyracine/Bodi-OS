@@ -1,0 +1,86 @@
+{
+ "cut30": [
+  {
+   "scene": "road",
+   "dur": 8.8
+  },
+  {
+   "scene": "embankment",
+   "in": 3.4,
+   "dur": 4
+  },
+  {
+   "scene": "signal",
+   "in": 1.6,
+   "dur": 3.4
+  },
+  {
+   "scene": "motion",
+   "in": 0.4,
+   "dur": 4.2
+  },
+  {
+   "scene": "necessity",
+   "in": 0.6,
+   "dur": 3.6
+  },
+  {
+   "scene": "exists",
+   "dur": 3
+  },
+  {
+   "scene": "end",
+   "dur": 3
+  }
+ ],
+ "master": [
+  {
+   "scene": "road",
+   "dur": 9
+  },
+  {
+   "scene": "embankment",
+   "dur": 8
+  },
+  {
+   "scene": "tray",
+   "dur": 8
+  },
+  {
+   "scene": "before",
+   "dur": 10
+  },
+  {
+   "scene": "question",
+   "dur": 8
+  },
+  {
+   "scene": "iterations",
+   "dur": 11
+  },
+  {
+   "scene": "signal",
+   "dur": 5
+  },
+  {
+   "scene": "motion",
+   "dur": 9
+  },
+  {
+   "scene": "necessity",
+   "dur": 8
+  },
+  {
+   "scene": "deviceNow",
+   "dur": 10
+  },
+  {
+   "scene": "exists",
+   "dur": 3.8
+  },
+  {
+   "scene": "end",
+   "dur": 7
+  }
+ ]
+}

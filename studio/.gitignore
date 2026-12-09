@@ -2,3 +2,7 @@ node_modules/
 out/
 renders/
 *.log
+__pycache__/
+audio/out/
+remotion/public/audio/
+*.new

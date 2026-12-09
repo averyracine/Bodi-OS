@@ -16,7 +16,7 @@ const files = [];
 for (const s of secs.split(',').map(Number)) {
   const frame = Math.min(composition.durationInFrames - 1, Math.round(s * composition.fps));
   const f = path.join(out, `${id}_${String(frame).padStart(5, '0')}.jpg`);
-  await renderStill({serveUrl, composition, frame, output: f, imageFormat: 'jpeg', jpegQuality: 88, scale: Number(scale), browserExecutable, chromiumOptions});
+  await renderStill({envVariables: {REMOTION_GL_SCALE: process.env.REMOTION_GL_SCALE ?? '1'}, serveUrl, composition, frame, output: f, imageFormat: 'jpeg', jpegQuality: 88, scale: Number(scale), browserExecutable, chromiumOptions});
   files.push([f, s]);
   process.stdout.write(`${s}s `);
 }

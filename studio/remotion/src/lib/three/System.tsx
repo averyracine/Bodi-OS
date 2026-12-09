@@ -58,8 +58,8 @@ const pillarMat = () => new THREE.ShaderMaterial({
 });
 
 export const System: React.FC<{
-  t: number; deviceTex: THREE.Texture; pillars: string[]; times: number[]; ringAt: number; labelOpacity?: number; deviceExposure?: number;
-}> = ({t, deviceTex, pillars, times, ringAt, labelOpacity = 1, deviceExposure = 1}) => {
+  t: number; deviceTex: THREE.Texture; pillars: string[]; times: number[]; ringAt: number; labelOpacity?: number; deviceExposure?: number; labelSize?: number;
+}> = ({t, deviceTex, pillars, times, ringAt, labelOpacity = 1, deviceExposure = 1, labelSize = 0.11}) => {
   const R = 2.7;
   const mats = useMemo(() => pillars.map(() => pillarMat()), [pillars]);
   const angles = pillars.map((_, i) => THREE.MathUtils.degToRad(196 + (i * (344 - 196)) / (pillars.length - 1)));
@@ -95,7 +95,7 @@ export const System: React.FC<{
                 </mesh>
               </>
             )}
-            <FloorLabel text={name} position={[x * 0.83, 0.006, z * 0.83 + 0.55]} rotationY={0} opacity={labelOpacity * Math.max(0, Math.min(1, (t - times[i] - 0.25) / 0.6))} />
+            <FloorLabel text={name} position={i % 2 ? [x * 0.58, 0.006, z * 0.58 + 0.28] : [x * 0.82, 0.006, z * 0.82 + 0.5]} rotationY={0} size={labelSize} opacity={labelOpacity * Math.max(0, Math.min(1, (t - times[i] - 0.25) / 0.6))} />
           </group>
         );
       })}

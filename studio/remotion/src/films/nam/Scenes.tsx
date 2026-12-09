@@ -224,7 +224,7 @@ export const Reveal: React.FC = () => {
         <MaskRise in={3.9} out={7.6} size={u * (v ? 4.4 : 3.1)} weight={300} color={C.bone} align={v ? 'center' : 'left'} lines={['One platform.', 'Multiple clinical applications.']} stagger={0.25} />
       </At>
       <At x={v ? 50 : 7} y={v ? 92 : 64} anchor={v ? 'tc' : 'tl'}>
-        <MonoLabel in={5.4} out={7.6} size={u * 1.3} color={C.ash} align={v ? 'center' : 'left'}>FDA 510(k) cleared · Minimally invasive</MonoLabel>
+        <MonoLabel in={5.4} out={7.6} size={u * 1.3} legal color={C.ash} align={v ? 'center' : 'left'}>FDA 510(k) cleared · Minimally invasive</MonoLabel>
       </At>
     </AbsoluteFill>
   );
@@ -266,22 +266,34 @@ export const SystemScene: React.FC<{mode?: 'full' | 'fast' | 'flash'}> = ({mode 
   const crane = kf(t, [0, 3.8, 15], [0, 0.8, 1], glide);
   const orbit = kf(t, [3.5, 15], [0, 1], glide);
   const a = -0.18 + orbit * 0.36;
-  const dist = (v ? 4.6 : 3.4) + crane * (v ? 6.2 : 4.4);
-  const elev = 0.85 + crane * (v ? 3.6 : 2.6);
-  const cam = {pos: [Math.sin(a) * dist, elev, Math.cos(a) * dist] as [number, number, number], target: [0, 0.55 - crane * 0.2, -0.4 * crane] as [number, number, number], fov: v ? 46 : 32};
+  // vertical: crane up into a steeper overhead so the full ring fits the narrow frame
+  const dist = (v ? 4.6 : 3.4) + crane * (v ? 3.0 : 4.4);
+  const elev = 0.85 + crane * (v ? 10.5 : 2.6);
+  const cam = {pos: [Math.sin(a) * dist, elev, Math.cos(a) * dist] as [number, number, number], target: [0, 0.55 - crane * 0.2, -0.4 * crane] as [number, number, number], fov: v ? 50 : 32};
   const step = mode === 'flash' ? 0.34 : 0.62;
   const times = fast ? TL.pillars.map((_, i) => 3.9 + 0.25 + i * step) : TL.hits.filter((x) => x.type === 'pillar').map((x) => x.t - 41);
   const ringAt = fast ? 3.9 + 0.25 + 6 * step : 54.6 - 41;
   return (
     <AbsoluteFill>
       <Stage cam={cam} env={0.06} bloom={0.9} ao={false} background="#020304" fog={['#020304', 10, 30]}>
-        <System t={t} deviceTex={tex} pillars={TL.pillars} times={times} ringAt={ringAt} />
+        <System t={t} deviceTex={tex} pillars={TL.pillars} times={times} ringAt={ringAt} labelOpacity={0} />
       </Stage>
       <Vignette strength={0.55} />
       <At x={v ? 8 : 7} y={v ? 12 : 12} w={86}>
         {!fast && <MaskRise in={0.7} out={3.9} size={u * (v ? 7 : 5.2)} weight={200} lines={['But the machine', 'was never the point.']} stagger={0.3} />}
       </At>
-      <At x={v ? 50 : 50} y={v ? 88 : 88} anchor="tc" w={90}>
+      {/* index of the six pillars, typeset in sync with each rise */}
+      {TL.pillars.map((name, i) => {
+        const at = times[i] - (fast ? 3.9 : 0);
+        return (
+          <At key={name} x={v ? 8 : 6} y={(v ? 9 : 30) + i * (v ? 3.1 : 5.2)}>
+            <MonoLabel in={at + 0.15} out={fast ? undefined : 14.6} size={u * (v ? 1.9 : 1.35)} color={i === TL.pillars.length - 1 ? C.bone : C.bone} cps={60}>
+              {`0${i + 1}   ${name.toUpperCase()}`}
+            </MonoLabel>
+          </At>
+        );
+      })}
+      <At x={50} y={v ? 88 : 92.5} anchor="tc" w={90}>
         <MaskRise in={fast ? ringAt + 0.1 : 13.8} out={fast ? 99 : 14.6} size={u * (v ? 5.4 : 3.8)} weight={300} align="center" lines={['A complete service line.']} />
       </At>
     </AbsoluteFill>
@@ -329,7 +341,7 @@ export const Economics: React.FC = () => {
         })}
       </div>
       <At x={50} y={v ? 93 : 93} anchor="tc" w={92}>
-        <MonoLabel in={3.6} out={7.7} size={u * (v ? 1.25 : 1.05)} color={C.steel} align="center" cps={90}>Illustrative procedure pricing · Not a guarantee of revenue or outcome</MonoLabel>
+        <MonoLabel in={3.6} out={7.7} size={u * (v ? 1.25 : 1.05)} legal color={C.steel} align="center" cps={90}>Illustrative procedure pricing · Not a guarantee of revenue or outcome</MonoLabel>
       </At>
     </AbsoluteFill>
   );
@@ -371,7 +383,7 @@ export const EndCard: React.FC<{disclaimer?: string}> = ({disclaimer}) => {
       </At>
       <At x={50} y={v ? 66 : 72} anchor="tc"><MonoLabel in={2.1} size={u * (v ? 1.9 : 1.4)} color={C.ash} align="center">funsculpting.com</MonoLabel></At>
       <At x={50} y={v ? 92 : 92} anchor="tc" w={90}>
-        <MonoLabel in={2.4} size={u * (v ? 1.15 : 0.95)} color={C.steel} align="center" cps={200}>{disclaimer ?? 'Dramatization · Pricing shown is illustrative and varies by market and practice · FunSculpting is FDA 510(k) cleared'}</MonoLabel>
+        <MonoLabel in={2.4} size={u * (v ? 1.15 : 0.95)} legal color={C.steel} align="center" cps={200}>{disclaimer ?? 'Dramatization · Pricing shown is illustrative and varies by market and practice · FunSculpting is FDA 510(k) cleared'}</MonoLabel>
       </At>
     </AbsoluteFill>
   );
@@ -399,7 +411,7 @@ export const HookPrice: React.FC = () => {
     <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 60% at 50% 50%, #0d1320, #000 80%)', alignItems: 'center', justifyContent: 'center'}}>
       <div style={{fontFamily: F.display, fontWeight: 100, fontSize: u * (v ? 24 : 20), color: C.bone, letterSpacing: '-0.04em', fontVariantNumeric: 'tabular-nums',
         opacity: p, filter: `blur(${(1 - p) * 8}px)`}}>{fmt(12000 * p)}</div>
-      <At x={50} y={v ? 60 : 66} anchor="tc" w={90}><MonoLabel in={1.0} size={u * (v ? 1.8 : 1.35)} color={C.gold} align="center">Illustrative price · Comprehensive fat transfer</MonoLabel></At>
+      <At x={50} y={v ? 60 : 66} anchor="tc" w={90}><MonoLabel in={1.0} size={u * (v ? 1.8 : 1.35)} legal color={C.gold} align="center">Illustrative price · Comprehensive fat transfer</MonoLabel></At>
       <At x={50} y={v ? 68 : 76} anchor="tc" w={90}><MaskRise in={1.9} out={3.8} size={u * (v ? 5.6 : 3.8)} weight={300} align="center" lines={['From a room you already have.']} /></At>
     </AbsoluteFill>
   );

@@ -7,11 +7,24 @@ import {C, F} from './tokens';
  * Text system. All timing is in seconds relative to the parent Sequence.
  * Each reveal style carries meaning (see Creative Bible). Pass showText=false in a film to make a textless master.
  */
-export const TextCtx = React.createContext<{show: boolean}>({show: true});
+/** Render layer. all: normal. picture: textless/clean (legal lines kept). text: type only, on transparent (for compositing). */
+export type Layer = 'all' | 'picture' | 'text';
+export const TextCtx = React.createContext<{show: boolean; layer?: Layer}>({show: true, layer: 'all'});
+export const useLayer = (): Layer => React.useContext(TextCtx).layer ?? 'all';
+
+/** Decides whether a piece of type renders on this layer. Legal copy (disclaimers, clearance, illustrative-pricing
+ * labels) belongs to the picture so clean masters stay compliant; everything else belongs to the text layer. */
+const withLayer = <P extends {legal?: boolean}>(C: React.FC<P>): React.FC<P> => (p) => {
+  const ctx = React.useContext(TextCtx); const layer = ctx.layer ?? (ctx.show ? 'all' : 'picture');
+  const visible = layer === 'all' || (layer === 'picture' ? !!p.legal : !p.legal);
+  if (!visible) return null;
+  const inner = <TextCtx.Provider value={{show: true, layer}}><C {...p} /></TextCtx.Provider>;
+  return layer === 'text' ? <div style={{visibility: 'visible', display: 'contents'}}>{inner}</div> : inner;
+};
 
 type Base = {
   in: number; out?: number; size: number; color?: string; weight?: number;
-  style?: React.CSSProperties; children?: React.ReactNode; align?: 'left' | 'center' | 'right';
+  style?: React.CSSProperties; children?: React.ReactNode; align?: 'left' | 'center' | 'right'; legal?: boolean;
 };
 
 const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig(); return f / fps; };
@@ -19,7 +32,7 @@ const useT = () => { const f = useCurrentFrame(); const {fps} = useVideoConfig()
 const exitOf = (t: number, out?: number, dur = 0.5) => (out === undefined ? 1 : 1 - tl(t, out, out + dur, 0, 1, glide));
 
 /** Statement: each line rises from behind a mask. */
-export const MaskRise: React.FC<Base & {lines?: React.ReactNode[]; stagger?: number; family?: string; tracking?: string; lineHeight?: number}> = (p) => {
+const MaskRiseInner: React.FC<Base & {lines?: React.ReactNode[]; stagger?: number; family?: string; tracking?: string; lineHeight?: number}> = (p) => {
   const {show} = React.useContext(TextCtx); const t = useT();
   if (!show) return null;
   const lines = p.lines ?? [p.children];
@@ -42,7 +55,7 @@ export const MaskRise: React.FC<Base & {lines?: React.ReactNode[]; stagger?: num
 };
 
 /** Name / brand: tracking tightens as it resolves from blur. */
-export const TrackIn: React.FC<Base & {from?: number; to?: number}> = (p) => {
+const TrackInInner: React.FC<Base & {from?: number; to?: number}> = (p) => {
   const {show} = React.useContext(TextCtx); const t = useT();
   if (!show) return null;
   const a = tl(t, p.in, p.in + 1.8, 0, 1, expoOut);
@@ -57,7 +70,7 @@ export const TrackIn: React.FC<Base & {from?: number; to?: number}> = (p) => {
 };
 
 /** Conflict: no animation. Appears on the frame (sync to a sound), leaves on the frame. */
-export const HardCut: React.FC<Base & {family?: string}> = (p) => {
+const HardCutInner: React.FC<Base & {family?: string}> = (p) => {
   const {show} = React.useContext(TextCtx); const t = useT();
   if (!show || t < p.in || (p.out !== undefined && t >= p.out)) return null;
   return (
@@ -67,7 +80,7 @@ export const HardCut: React.FC<Base & {family?: string}> = (p) => {
 };
 
 /** Documentary narration card: slow dissolve with a small drift. */
-export const SerifLine: React.FC<Base & {italic?: boolean; drift?: number}> = (p) => {
+const SerifLineInner: React.FC<Base & {italic?: boolean; drift?: number}> = (p) => {
   const {show} = React.useContext(TextCtx); const t = useT();
   if (!show) return null;
   const a = tl(t, p.in, p.in + 0.9, 0, 1, glide);
@@ -82,7 +95,7 @@ export const SerifLine: React.FC<Base & {italic?: boolean; drift?: number}> = (p
 };
 
 /** Technical label: mono caps, characters typeset left to right. */
-export const MonoLabel: React.FC<Base & {cps?: number; caret?: boolean}> = (p) => {
+const MonoLabelInner: React.FC<Base & {cps?: number; caret?: boolean}> = (p) => {
   const {show} = React.useContext(TextCtx); const t = useT();
   if (!show) return null;
   const text = String(p.children);
@@ -103,3 +116,9 @@ export const At: React.FC<{x: number; y: number; w?: number; anchor?: 'tl' | 'c'
     const tr = {tl: 'translate(0,0)', c: 'translate(-50%,-50%)', bl: 'translate(0,-100%)', tc: 'translate(-50%,0)', bc: 'translate(-50%,-100%)'}[anchor];
     return <div style={{position: 'absolute', left: `${x}%`, top: `${y}%`, width: w ? `${w}%` : undefined, transform: tr, ...style}}>{children}</div>;
   };
+
+export const MaskRise = withLayer(MaskRiseInner);
+export const TrackIn = withLayer(TrackInInner);
+export const HardCut = withLayer(HardCutInner);
+export const SerifLine = withLayer(SerifLineInner);
+export const MonoLabel = withLayer(MonoLabelInner);
