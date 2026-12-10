@@ -6,6 +6,7 @@ import {Edit, editDuration, Shot, REGISTRY} from './lib/Edit';
 import type {Layer} from './lib/Type';
 import * as NAM from './films/nam/edits';
 import * as ACC from './films/accident/edits';
+import {V2Compositions} from './v2/compositions';
 loadFonts();
 REGISTRY.nam = NAM.registry;
 REGISTRY.accident = ACC.registry;
@@ -36,5 +37,6 @@ export const Root = () => (
       ['ACC-A', {film: 'accident', scene: 'signal', at: 4.6, title: 'The Accident', kicker: 'The FunSculpting origin story', serif: true}],
       ['ACC-B', {film: 'accident', scene: 'tray', at: 6.5, title: 'The Accident', kicker: 'The FunSculpting origin story', serif: true, side: 'bottom'}],
     ].map(([k, p]: any) => <Still key={`Thumb-${k}-${f.id}`} id={`Thumb-${k}-${f.id}`} component={Thumb as any} width={f.w} height={f.h} defaultProps={p} />))}
+    <V2Compositions />
   </>
 );

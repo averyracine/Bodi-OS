@@ -12,13 +12,18 @@ import {floorColor, floorRoughness, plaster} from './Look';
  * covered    the generic machine under a dust sheet (never a real device)
  * deviceTex  when given, the real FunSculpting plate stands where the sheet was
  */
-export const TreatmentRoom: React.FC<{cold: number; warm: number; covered?: boolean; deviceTex?: THREE.Texture | null; deviceLight?: number}> =
-  ({cold, warm, covered = true, deviceTex = null, deviceLight = 1}) => {
+export const TreatmentRoom: React.FC<{cold: number; warm: number; covered?: boolean; deviceTex?: THREE.Texture | null; deviceLight?: number;
+  clinical?: number; empty?: boolean}> =
+  ({cold, warm, covered = true, deviceTex = null, deviceLight = 1, clinical = 0, empty = false}) => {
     const drape = useDrapeGeometry();
     const W = 6.4, D = 6, H = 2.9;
     const wallCol = useMemo(() => new THREE.Color('#d8d3cb'), []);
     const coldCol = new THREE.Color('#dce8ff');
     const warmCol = new THREE.Color('#ffc58f');
+    // V2 clinical look: bright neutral daylight, pale cabinetry, charcoal accents
+    const cab = new THREE.Color('#5b4031').lerp(new THREE.Color('#e2dfda'), clinical);
+    const floorTint = new THREE.Color('#5a5856').lerp(new THREE.Color('#bdb9b2'), clinical);
+    const dayCol = new THREE.Color('#fff7ef');
     return (
       <group>
         {/* lights */}
@@ -31,11 +36,19 @@ export const TreatmentRoom: React.FC<{cold: number; warm: number; covered?: bool
         <spotLight position={[3.6, 2.4, -0.6]} target-position={[-0.4, 0.2, -1.9]} angle={0.55} penumbra={0.7} intensity={warm * 160} color={warmCol} castShadow
           shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-bias={-0.0004} decay={2} distance={14} />
         <pointLight position={[-0.6, 2.2, -1.2]} intensity={warm * 0.6} color={'#ffd9b0'} distance={8} decay={2} />
+        {clinical > 0 && <>
+          <ambientLight intensity={clinical * 0.22} color={dayCol} />
+          <rectAreaLight position={[-0.6, H - 0.02, -1.6]} rotation={[-Math.PI / 2, 0, 0]} width={2.4} height={1.2} intensity={clinical * 5} color={dayCol} />
+          <rectAreaLight position={[1.2, H - 0.02, -1.0]} rotation={[-Math.PI / 2, 0, 0]} width={1.6} height={1.2} intensity={clinical * 3.5} color={dayCol} />
+          <spotLight position={[3.4, 2.3, -0.2]} target-position={[-0.2, 0.4, -1.9]} angle={0.7} penumbra={1} intensity={clinical * 90} color={'#fffaf3'} castShadow
+            shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-bias={-0.0004} decay={2} distance={14} />
+          <pointLight position={[0.0, 1.6, 1.2]} intensity={clinical * 1.2} color={dayCol} distance={9} decay={2} />
+        </>}
 
         {/* floor */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -D / 2 + 1.5]} receiveShadow>
           <planeGeometry args={[W, D]} />
-          <meshStandardMaterial color={'#5a5856'} map={floorColor()} roughnessMap={floorRoughness()} roughness={0.55} metalness={0.0} envMapIntensity={1.2} />
+          <meshStandardMaterial color={floorTint} map={clinical > 0.5 ? null : floorColor()} roughnessMap={floorRoughness()} roughness={clinical > 0.5 ? 0.38 : 0.55} metalness={0.0} envMapIntensity={1.2} />
         </mesh>
         {/* ceiling */}
         <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, H, -D / 2 + 1.5]}>
@@ -45,7 +58,7 @@ export const TreatmentRoom: React.FC<{cold: number; warm: number; covered?: bool
         {/* fluorescent fixture (emissive when on) */}
         <mesh position={[0.2, H - 0.02, -1.4]}>
           <boxGeometry args={[1.8, 0.03, 0.5]} />
-          <meshStandardMaterial color={'#222'} emissive={coldCol} emissiveIntensity={cold * 2.4} />
+          <meshStandardMaterial color={clinical > 0 ? '#eeeeec' : '#222'} emissive={clinical > 0 ? '#fffdf8' : coldCol} emissiveIntensity={clinical > 0 ? clinical * 1.1 : cold * 2.4} />
         </mesh>
         {/* back wall */}
         <mesh position={[0, H / 2, -3.2]} receiveShadow>
@@ -66,7 +79,7 @@ export const TreatmentRoom: React.FC<{cold: number; warm: number; covered?: bool
           {/* frosted glass: night blue or day glow */}
           <mesh position={[0, 1.7, -0.02]}>
             <planeGeometry args={[2.2, 1.6]} />
-            <meshBasicMaterial color={new THREE.Color('#1b2a44').lerp(new THREE.Color('#ffe6c4'), warm).multiplyScalar(0.35 + warm * 1.6)} toneMapped={false} />
+            <meshBasicMaterial color={new THREE.Color('#1b2a44').lerp(new THREE.Color('#ffe6c4'), warm).lerp(new THREE.Color('#f4f6f8'), clinical).multiplyScalar(0.35 + warm * 1.6 + clinical * 1.5)} toneMapped={false} />
           </mesh>
           {/* vertical blinds */}
           {Array.from({length: 11}).map((_, i) => (
@@ -79,12 +92,12 @@ export const TreatmentRoom: React.FC<{cold: number; warm: number; covered?: bool
 
         {/* counter + cabinets along back wall */}
         <group position={[-1.2, 0, -2.95]}>
-          <mesh position={[0, 0.45, 0]} castShadow receiveShadow><boxGeometry args={[2.6, 0.9, 0.55]} /><meshStandardMaterial color={'#5b4031'} roughness={0.5} /></mesh>
+          <mesh position={[0, 0.45, 0]} castShadow receiveShadow><boxGeometry args={[2.6, 0.9, 0.55]} /><meshStandardMaterial color={cab} roughness={0.5} /></mesh>
           <mesh position={[0, 0.915, 0.01]} castShadow receiveShadow><boxGeometry args={[2.66, 0.03, 0.6]} /><meshPhysicalMaterial color={'#ece8e1'} roughness={0.18} clearcoat={0.6} /></mesh>
           {[-0.85, 0, 0.85].map((x) => (
             <mesh key={x} position={[x, 0.55, 0.279]}><boxGeometry args={[0.36, 0.008, 0.008]} /><meshStandardMaterial color={'#8d8880'} metalness={0.6} roughness={0.3} /></mesh>
           ))}
-          <mesh position={[0, 1.95, 0.1]} castShadow><boxGeometry args={[2.6, 0.7, 0.35]} /><meshStandardMaterial color={'#5b4031'} roughness={0.5} /></mesh>
+          <mesh position={[0, 1.95, 0.1]} castShadow><boxGeometry args={[2.6, 0.7, 0.35]} /><meshStandardMaterial color={cab} roughness={0.5} /></mesh>
           {/* under-cabinet LED strip (off in cold state, warm in owned state) */}
           <mesh position={[0, 1.595, 0.2]}><boxGeometry args={[2.5, 0.01, 0.02]} /><meshBasicMaterial color={new THREE.Color('#ffcf9a').multiplyScalar(0.05 + warm * 0.9)} toneMapped={false} /></mesh>
           {/* small jar + towel stack on counter */}
@@ -129,14 +142,14 @@ export const TreatmentRoom: React.FC<{cold: number; warm: number; covered?: bool
         </group>
 
         {/* covered machine OR the real device plate */}
-        {covered && (
+        {covered && !empty && (
           <mesh geometry={drape} position={[0.95, 0, -1.95]} rotation={[0, -0.35, 0]} castShadow receiveShadow>
             <meshPhysicalMaterial color={'#ebe8e2'} roughness={0.92} sheen={1} sheenRoughness={0.7} sheenColor={'#ffffff'} />
           </mesh>
         )}
-        {!covered && deviceTex && (
-          <DeviceBillboard tex={deviceTex} position={[0.95, 0, -1.95]} height={1.38} exposure={0.3 + 0.55 * deviceLight}
-            tint={warm > 0.5 ? '#ffe9d4' : '#dfe6f2'} keyFromRight={0.8} />
+        {!covered && !empty && deviceTex && (
+          <DeviceBillboard tex={deviceTex} position={[0.95, 0, -1.95]} height={1.38} exposure={clinical > 0 ? 0.82 + 0.12 * deviceLight : 0.3 + 0.55 * deviceLight}
+            tint={clinical > 0 ? '#f6f3ee' : warm > 0.5 ? '#ffe9d4' : '#dfe6f2'} keyFromRight={clinical > 0 ? 0.35 : 0.8} neutralize={clinical} />
         )}
       </group>
     );
