@@ -150,10 +150,13 @@ export const Embankment: React.FC = () => {
   return (
     <Past>
       <AbsoluteFill style={{mixBlendMode: 'screen', opacity: tl(t, 0.3, 2.2, 0, 1) * fl, filter: `blur(${u * 1.6}px)`}}>
-        <LightShaft x={w * 0.02} y={h * 0.7} angle={-72} length={w * 1.3} width={h * 0.42} opacity={0.22} color="205,220,255" />
-        <LightShaft x={w * 0.02} y={h * 0.7} angle={-72} length={w * 0.9} width={h * 0.14} opacity={0.3} color="225,235,255" />
+        <LightShaft x={w * 0.02} y={h * 0.7} angle={-72} length={w * 1.3} width={h * 0.42} opacity={0.42} color="205,220,255" />
+        <LightShaft x={w * 0.02} y={h * 0.7} angle={-72} length={w * 0.9} width={h * 0.14} opacity={0.55} color="225,235,255" />
       </AbsoluteFill>
-      <AbsoluteFill style={{opacity: 0.9 * tl(t, 0.3, 2.2, 0, 1)}}><Haze t={t + 3} w={w} h={h} count={60} seed={21} opacity={0.4} color="205,220,255" size={0.8} /></AbsoluteFill>
+      {/* the car's tail light, bleeding red into the rain from below frame */}
+      <AbsoluteFill style={{opacity: tl(t, 0.8, 3.0, 0, 1) * (0.85 + 0.15 * Math.sin(t * 1.7)),
+        background: 'radial-gradient(ellipse 30% 26% at 84% 96%, rgba(210,34,24,0.5), rgba(120,12,10,0.16) 50%, transparent 78%)'}} />
+      <AbsoluteFill style={{opacity: 0.9 * tl(t, 0.3, 2.2, 0, 1)}}><Haze t={t + 3} w={w} h={h} count={90} seed={21} opacity={0.7} color="205,220,255" size={0.8} /></AbsoluteFill>
       <Vignette strength={0.75} />
       <Narr i={0}><SerifLine in={0.6} out={3.2} size={u * (v ? 4.6 : 3.9)}>The car went off the road, beneath an embankment.</SerifLine></Narr>
       <Narr i={0}><SerifLine in={3.6} out={7.4} size={u * (v ? 4.6 : 3.9)}>His arm was badly injured.</SerifLine></Narr>
