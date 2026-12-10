@@ -12,7 +12,7 @@ export const BEATS: Beat[] = [
     {text: 'That injury made a movement he relied on in practice difficult.'},
   ]},
   {id: 'question', scene: 'question', lead: 0.8, min: 12.0, tail: 1.5, lines: [
-    {text: 'Could a machine do what his hand used to do?', gap: 0.6},
+    {text: 'Could a machine do what his hand used to do?', gap: 0.6, onScreen: true},
   ]},
   {id: 'design', scene: 'design', min: 20.0, tail: 1.6, lines: [
     // MIKE: "I can't move my hand two to four inches the way traditional lipo requires."
@@ -22,7 +22,7 @@ export const BEATS: Beat[] = [
     {text: 'That idea became FunSculpting.'},
   ]},
   {id: 'close', scene: 'close', tail: 2.6, lines: [
-    {text: 'See the device, and walk through how the service would fit your practice.', hold: 0.5},
-    {text: 'Book a Practice Growth Call.'},
+    {text: 'See the device, and walk through how the service would fit your practice.', hold: 0.5, onScreen: true},
+    {text: 'Book a Practice Growth Call.', onScreen: true},
   ]},
 ];

@@ -42,7 +42,8 @@ export const Captions: React.FC<{lines: TimedLine[]; y16?: number; y9?: number}>
   const t = useSec(); const {px, v} = usePx();
   const layer = useLayer();
   if (layer === 'picture') return null;
-  const cur = lines.find((l) => t >= l.start - 0.05 && t < l.end + 0.25);
+  // a line that is already set as on-screen type (onScreen) is not doubled as a caption; the SRT still carries it
+  const cur = lines.find((l) => !l.onScreen && t >= l.start - 0.05 && t < l.end + 0.25);
   if (!cur) return null;
   const a = tl(t, cur.start - 0.05, cur.start + 0.12, 0, 1);
   return (
@@ -64,7 +65,8 @@ type TProps = {in: number; out?: number; children: React.ReactNode; color?: stri
   size?: number; weight?: number; style?: React.CSSProperties; rise?: boolean};
 const useVisible = (legal?: boolean) => {
   const layer = useLayer();
-  return {layer, visible: layer === 'all' || (layer === 'picture' ? !!legal : !legal)};
+  // V2 layers: 'picture' (clean master) carries all on-screen type; 'text' carries captions only.
+  return {layer, visible: layer !== 'text'};
 };
 export const T: React.FC<TProps> = (p) => {
   const t = useSec(); const {px} = usePx(); const {layer, visible} = useVisible(p.legal);
@@ -77,20 +79,20 @@ export const T: React.FC<TProps> = (p) => {
       lineHeight: 1.1, letterSpacing: '-0.018em', textAlign: p.align ?? 'left', opacity: a * ex, textWrap: 'balance' as any,
       transform: p.rise === false ? undefined : `translateY(${(1 - a) * px(18)}px)`, ...p.style}}>{p.children}</div>
   );
-  return layer === 'text' ? <div style={{visibility: 'visible', display: 'contents'}}>{el}</div> : el;
+  return el;
 };
 export const Headline: React.FC<TProps> = (p) => <T size={SIZE.headline} {...p} />;
 export const Key: React.FC<TProps> = (p) => <T size={SIZE.key} {...p} />;
 export const Qual: React.FC<TProps> = (p) => <T size={SIZE.qual} weight={450} color={p.color ?? K.slate} {...p} />;
 
 /** Dramatization mark (picture layer: stays on clean masters). */
-export const DramaMark: React.FC<{on?: boolean; dark?: boolean}> = ({on = true, dark = true}) => {
-  const {px} = usePx();
-  if (!on) return null;
+export const DramaMark: React.FC<{on?: boolean; dark?: boolean; label?: string}> = ({on = true, dark = true, label = 'Dramatization'}) => {
+  const {px} = usePx(); const layer = useLayer();
+  if (!on || layer === 'text') return null;
   return (
     <div style={{position: 'absolute', left: px(40), top: px(36), fontFamily: FONT.display, fontWeight: 500, fontSize: px(30),
       color: dark ? 'rgba(255,255,255,0.92)' : K.charcoal, background: dark ? 'rgba(20,22,26,0.62)' : 'rgba(255,255,255,0.8)',
-      padding: `${px(6)}px ${px(16)}px`, borderRadius: px(6), letterSpacing: '0.01em'}}>Dramatization</div>
+      padding: `${px(6)}px ${px(16)}px`, borderRadius: px(6), letterSpacing: '0.01em'}}>{label}</div>
   );
 };
 

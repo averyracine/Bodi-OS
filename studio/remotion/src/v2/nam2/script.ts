@@ -21,7 +21,7 @@ export const BOX = [
 
 export const BEATS: Beat[] = [
   {id: 'open', scene: 'open', lead: 0.1, lines: [
-    {text: 'An empty treatment room still costs money.', hold: 0.4},
+    {text: 'An empty treatment room still costs money.', hold: 0.4, onScreen: true},
     {text: 'Before you buy another device, ask what it takes to build a service around it.'},
   ]},
   {id: 'reveal', scene: 'reveal', min: 7.0, lines: [
@@ -41,7 +41,7 @@ export const BEATS: Beat[] = [
     {text: 'Pricing, volume and payment terms vary. On your call, we model break-even with your actual costs.'},
   ]},
   {id: 'close', scene: 'close', tail: 2.0, lines: [
-    {text: 'Book a Practice Growth Call.', hold: 0.3},
-    {text: 'We’ll model the case volume, staffing, and launch plan for your practice.'},
+    {text: 'Book a Practice Growth Call.', hold: 0.3, onScreen: true},
+    {text: 'We’ll model the case volume, staffing, and launch plan for your practice.', onScreen: true},
   ]},
 ];

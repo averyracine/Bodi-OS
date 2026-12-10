@@ -5,7 +5,7 @@
  * recorded, replace the estimates with measured line times (see `measured` on Line).
  */
 export const WPM = 140;
-export type Line = {text: string; gap?: number; hold?: number; measured?: number};
+export type Line = {text: string; gap?: number; hold?: number; measured?: number; onScreen?: boolean};
 export type Beat = {id: string; scene: string; lines: Line[]; lead?: number; tail?: number; min?: number; props?: Record<string, unknown>};
 export type TimedLine = Line & {start: number; end: number; beat: string};
 export type Timeline = {beats: (Beat & {start: number; dur: number})[]; lines: TimedLine[]; total: number};
