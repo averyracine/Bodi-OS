@@ -47,8 +47,8 @@ export const Card: React.FC<{style?: React.CSSProperties; children?: React.React
 
 /** Small uppercase-free label (medium weight, 30 px) used for card headers. */
 export const Label: React.FC<{children: React.ReactNode; color?: string; style?: React.CSSProperties}> = ({children, color = K.mute, style}) => {
-  const {px} = usePx();
-  return <div style={{fontFamily: FONT.display, fontWeight: 500, fontSize: px(30), color, letterSpacing: '0.005em', ...style}}>{children}</div>;
+  const {px, v} = usePx();
+  return <div style={{fontFamily: FONT.display, fontWeight: 500, fontSize: px(v ? 36 : 30), color, letterSpacing: '0.005em', ...style}}>{children}</div>;
 };
 
 export const Logo: React.FC<{width: number; style?: React.CSSProperties}> = ({width, style}) => (

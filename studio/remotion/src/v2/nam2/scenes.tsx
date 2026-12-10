@@ -29,7 +29,7 @@ export const Open: React.FC<SceneProps> = ({lines, dur}) => {
           const pulse = what ? 0 : tl(t, 3.6 + i * 0.5, 4.0 + i * 0.5, 0, 1) * (1 - tl(t, 4.4 + i * 0.5, 5.4 + i * 0.5, 0, 0.6));
           return (
             <div key={time} style={{display: 'flex', alignItems: 'center', gap: px(22), marginTop: px(14), opacity: on}}>
-              <div style={{fontFamily: FONT.mono, fontSize: px(32), color: K.mute, width: px(110), textAlign: 'right'}}>{time}</div>
+              <div style={{fontFamily: FONT.mono, fontSize: px(v ? 36 : 32), color: K.mute, width: px(v ? 120 : 110), textAlign: 'right'}}>{time}</div>
               <div style={{flex: 1, height: px(66), borderRadius: px(10), display: 'flex', alignItems: 'center', paddingLeft: px(22),
                 fontFamily: FONT.display, fontWeight: 500, fontSize: px(36),
                 ...(what ? {background: K.charcoal, color: K.white} : {border: `${px(2)}px dashed ${K.line}`, color: K.mute,
@@ -172,7 +172,7 @@ export const Econ: React.FC<SceneProps> = ({lines}) => {
             return (
               <div key={x.label} style={{flex: 1, opacity: 0.25 + 0.75 * a, background: K.paper, borderRadius: px(12), padding: `${px(v ? 12 : 12)}px ${px(22)}px`,
                 display: 'flex', flexDirection: v ? 'row' : 'column', justifyContent: 'space-between', alignItems: v ? 'center' : 'flex-start'}}>
-                <div style={{fontFamily: FONT.display, fontWeight: 500, fontSize: px(32), color: K.slate}}>{x.label}</div>
+                <div style={{fontFamily: FONT.display, fontWeight: 500, fontSize: px(v ? 36 : 32), color: K.slate}}>{x.label}</div>
                 <div style={{fontFamily: FONT.display, fontWeight: 600, fontSize: px(48), color: K.charcoal, marginTop: px(v ? 0 : 6)}}>{a > 0.05 ? x.value : '—'}</div>
               </div>
             );
@@ -189,10 +189,10 @@ export const Econ: React.FC<SceneProps> = ({lines}) => {
                 justifyContent: 'space-between', alignItems: v ? 'center' : 'flex-start'}}>
                 <div>
                   <div style={{fontFamily: FONT.display, fontWeight: 600, fontSize: px(48), color: K.charcoal}}>{r.cases} {r.cases === 1 ? 'case' : 'cases'}</div>
-                  <div style={{fontFamily: FONT.mono, fontSize: px(v ? 26 : 26), color: K.mute, marginTop: px(4)}}>{math(r.cases)}</div>
+                  <div style={{fontFamily: FONT.mono, fontSize: px(v ? 30 : 26), color: K.mute, marginTop: px(4)}}>{math(r.cases)}</div>
                 </div>
                 <div style={{textAlign: v ? 'right' : 'left', marginTop: px(v ? 0 : 6)}}>
-                  <div style={{fontFamily: FONT.display, fontWeight: 500, fontSize: px(30), color: K.slate}}>Remains</div>
+                  <div style={{fontFamily: FONT.display, fontWeight: 500, fontSize: px(v ? 34 : 30), color: K.slate}}>Remains</div>
                   <div style={{fontFamily: FONT.display, fontWeight: 600, fontSize: px(72), letterSpacing: '-0.02em', lineHeight: 1,
                     color: r.remains < 0 ? K.loss : K.charcoal}}>{a > 0.05 ? money(r.remains) : '—'}</div>
                 </div>

@@ -68,3 +68,48 @@ The rubric rewards finish that this environment couldn't supply without spending
 6. **Narration over the microscopy field (Film Two, Motion)** is legible but busy. A soft scrim behind the line would help.
 7. **Clinical lines F10 and F12, illustrative pricing, and the physician's identity** still need sign-off (see `07`).
 8. **4K not rendered.** The pipeline supports it.
+
+---
+
+# V2 QA (10 Dec)
+
+## Method
+1. **Contact sheets** of both films in both aspects. I inspected them by eye and fixed what failed:
+   - the economics card overflowed into the caption in both aspects;
+   - the 16:9 question headline touched the device;
+   - the logo landed on top of the dimmed design panels;
+   - the schematics were too small inside their panels;
+   - the 9:16 road shot showed a second, baked-in dramatization mark;
+   - the clinical-room ceiling fixture rendered black;
+   - the device plane was missing entirely. `cast` is a reserved word in GLSL ES, so the shader failed to compile.
+2. **Review-size checks:** frames at the opening, launch sequence, economics card, origin transition and CTA, scaled to a **360 px** phone width (9:16) and a **960 px** widescreen width (16:9).
+   - At 960 px everything reads.
+   - At 360 px the 30 px labels and 26 px formula lines dropped to about 9–10 px and failed. In 9:16 they are now 34–36 px and 30 px, and the vertical masters were re-rendered.
+3. **On every master:** ffprobe, ebur128 (integrated loudness and true peak), blackdetect and freezedetect.
+
+## Delivery measurements
+| File | Format | Duration | Loudness | Black | Freeze ≥ 4 s |
+|---|---|---|---|---|---|
+| NAM2-Master-16x9 / -Clean | 1920×1080 H.264 30p, AAC 48k stereo | 75.52 s | −29.9 LUFS, −3.8 dBTP (no voice) | none | 56.4–60.8 (economics card hold), 68.5–73.3 (end card) |
+| NAM2-Master-9x16 / -Clean | 1080×1920 | 75.52 s | same | none | economics card hold |
+| ACC2-Master-16x9 / -Clean | 1920×1080 | 56.28 s | −29.8 LUFS, −9.6 dBTP (no voice) | none | 45.7–51.1 and 51.8–end (end card) |
+| ACC2-Master-9x16 / -Clean | 1080×1920 | 56.28 s | same | none | none |
+
+- **Freezes:** every one is an intentional hold for reading (the economics card and the end cards). None is a render fault.
+- **Voice mix chain:** tested with a synthetic speech-shaped stand-in (not delivered). Both films measured **−16.0 LUFS, −1.5 dBTP**.
+- **Masters without voice:** they sit at the reference balance (music about −31 LUFS, effects about −33 LUFS, under a −18 LUFS voice). That is quiet by design.
+
+## Story checks (motion, captions and on-screen type say the same thing)
+- **Business in a box:** each card appears when its item is spoken, using a character-proportional estimate inside the line.
+- **Economics card:** each value appears as it is spoken, and the overhead label highlights as it is read.
+- **Origin transition:** road → reenactment → device → schematic.
+- **Lines already set as on-screen type** (opening headline, question, CTAs) are not doubled as captions. They are in the SRT.
+- **Narration itself is unchecked:** it does not exist yet.
+
+## V2 unresolved
+- **No narration.** No scratch voice either: the install was declined, and the model host is blocked.
+- **Mix not heard** on headphones or a phone speaker.
+- **Line timings are estimates** at 140 wpm. They must be replaced with measured times from the recording.
+- **The 9:16 economics card is dense** at 360 px. It reads, but the formula lines are secondary and small.
+- **Claims and assets pending Mike:** see `docs/v2/03_HANDOFF.md`.
+- **No V2 scores.** I did not score V2 against the V1 rubric. Without a voice, the audio and story categories cannot be judged fairly, and a number would flatter or punish the cut for something that is not in it yet.
