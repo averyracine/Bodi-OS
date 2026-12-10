@@ -5,7 +5,9 @@
  * recorded, replace the estimates with measured line times (see `measured` on Line).
  */
 export const WPM = 140;
-export type Line = {text: string; gap?: number; hold?: number; measured?: number; onScreen?: boolean};
+/** text: caption/SRT wording. say: how the narrator reads it (numbers spelled out, brand split) when it differs.
+ *  measured: seconds of the recorded (or scratch) read, filled from <film>/measured.ts. */
+export type Line = {text: string; say?: string; gap?: number; hold?: number; measured?: number; onScreen?: boolean};
 export type Beat = {id: string; scene: string; lines: Line[]; lead?: number; tail?: number; min?: number; props?: Record<string, unknown>};
 export type TimedLine = Line & {start: number; end: number; beat: string};
 export type Timeline = {beats: (Beat & {start: number; dur: number})[]; lines: TimedLine[]; total: number};
@@ -35,3 +37,7 @@ export const timeline = (beats: Beat[]): Timeline => {
   out.total = t; return out;
 };
 
+
+/** Apply measured line lengths (from a voice recording or the scratch voice) to a script. */
+export const withMeasured = (beats: Beat[], measured: Record<string, number>): Beat[] =>
+  beats.map((b) => ({...b, lines: b.lines.map((l) => (measured[l.text] ? {...l, measured: measured[l.text]} : l))}));

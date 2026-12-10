@@ -3,79 +3,145 @@
   {
    "id": "open",
    "scene": "open",
-   "lead": 0.1,
+   "lead": 0.2,
    "lines": [
     {
      "text": "An empty treatment room still costs money.",
-     "hold": 0.4,
-     "onScreen": true
+     "hold": 0.45,
+     "onScreen": true,
+     "measured": 2.641
     },
     {
-     "text": "Before you buy another device, ask what it takes to build a service around it."
+     "text": "Before you buy another device, ask what it takes to build a service around it.",
+     "hold": 0.4,
+     "measured": 4.885
     }
    ],
    "start": 0,
-   "dur": 10.8
+   "dur": 8.966666666666667
+  },
+  {
+   "id": "room",
+   "scene": "room",
+   "lines": [
+    {
+     "text": "No surgery center needed. It fits a treatment room you already have.",
+     "onScreen": true,
+     "measured": 4.772
+    }
+   ],
+   "start": 8.966666666666667,
+   "dur": 5.833333333333333
   },
   {
    "id": "reveal",
    "scene": "reveal",
-   "min": 7,
    "lines": [
     {
-     "text": "This is FunSculpting: minimally invasive body contouring, done in-office, under local anesthesia."
+     "text": "This is FunSculpting: minimally invasive body contouring, done awake, under local anesthesia.",
+     "say": "This is Fun Sculpting. Minimally invasive body contouring, done awake, under local anesthesia.",
+     "measured": 7.078
     }
    ],
-   "start": 10.8,
-   "dur": 7.133333333333334
+   "start": 14.8,
+   "dur": 8.133333333333333
+  },
+  {
+   "id": "diff",
+   "scene": "diff",
+   "lines": [
+    {
+     "text": "No heat. No freezing. A vibration-assisted cannula physically removes the fat.",
+     "say": "No heat. No freezing. A vibration assisted cannula physically removes the fat.",
+     "onScreen": true,
+     "measured": 5.998
+    }
+   ],
+   "start": 22.933333333333334,
+   "dur": 7.066666666666666
+  },
+  {
+   "id": "fees",
+   "scene": "fees",
+   "lines": [
+    {
+     "text": "There’s no per-use fee. Disposables run about $250 a case.",
+     "say": "There’s no per use fee. Disposables run about two hundred fifty dollars a case.",
+     "onScreen": true,
+     "measured": 5.661
+    }
+   ],
+   "start": 30,
+   "dur": 6.733333333333333
   },
   {
    "id": "box",
    "scene": "box",
    "lines": [
     {
-     "text": "It comes with training for your provider.",
-     "hold": 0.45
+     "text": "And it comes as a business in a box:",
+     "hold": 0.25,
+     "measured": 2.413
     },
     {
-     "text": "Front-desk phone scripts. Consent forms. Launch marketing.",
-     "hold": 0.5
+     "text": "training for your provider, through proctored cases in your office;",
+     "hold": 0.3,
+     "measured": 4.229
     },
     {
-     "text": "Your team books the consults and reaches existing patients,"
+     "text": "front-desk phone and consult training;",
+     "say": "front desk phone and consult training;",
+     "hold": 0.3,
+     "measured": 2.454
     },
     {
-     "text": "like a weight-management patient left with a stubborn area.",
-     "hold": 0.5
+     "text": "consent forms, and launch marketing.",
+     "hold": 0.45,
+     "measured": 2.3
     }
    ],
-   "start": 17.933333333333334,
-   "dur": 17.866666666666667
+   "start": 36.733333333333334,
+   "dur": 13.433333333333334
+  },
+  {
+   "id": "patients",
+   "scene": "patients",
+   "lines": [
+    {
+     "text": "Your first patients may already be in your chart, like GLP-1 patients left with stubborn areas.",
+     "say": "Your first patients may already be in your chart. Like G L P one patients, left with stubborn areas.",
+     "measured": 7.357
+    }
+   ],
+   "start": 50.16666666666667,
+   "dur": 8.433333333333334
   },
   {
    "id": "econ",
    "scene": "econ",
    "lead": 0.4,
-   "tail": 0.7,
+   "tail": 0.8,
    "lines": [
     {
-     "text": "An illustrative month: $6,500 a case, $250 in disposables, $4,400 for equipment.",
-     "hold": 0.45
+     "text": "One illustrative month, at $6,500 a case, with disposables and a $4,400 equipment payment.",
+     "say": "One illustrative month, at sixty five hundred dollars a case, with disposables and a forty four hundred dollar equipment payment.",
+     "hold": 0.5,
+     "measured": 9.324
     },
     {
-     "text": "Zero cases: minus $4,400. One case: $1,850 remains. Two: $8,100.",
-     "hold": 0.5
+     "text": "Zero cases: minus $4,400. One: $1,850. Two: $8,100.",
+     "say": "Zero cases: minus forty four hundred. One: eighteen fifty. Two: eighty one hundred.",
+     "hold": 0.5,
+     "measured": 6.448
     },
     {
-     "text": "All before labor and other overhead.",
-     "hold": 0.4
-    },
-    {
-     "text": "Pricing, volume and payment terms vary. On your call, we model break-even with your actual costs."
+     "text": "Before labor and overhead. Pricing, volume and terms vary, and your call models break-even with your actual costs.",
+     "say": "Before labor and overhead. Pricing, volume and terms vary, and your call models break even with your actual costs.",
+     "measured": 8.523
     }
    ],
-   "start": 35.8,
-   "dur": 29.133333333333333
+   "start": 58.60000000000001,
+   "dur": 26.8
   },
   {
    "id": "close",
@@ -85,107 +151,155 @@
     {
      "text": "Book a Practice Growth Call.",
      "hold": 0.3,
-     "onScreen": true
+     "onScreen": true,
+     "measured": 1.697
     },
     {
      "text": "We’ll model the case volume, staffing, and launch plan for your practice.",
-     "onScreen": true
+     "onScreen": true,
+     "measured": 4.78
     }
    ],
-   "start": 64.93333333333334,
-   "dur": 10.566666666666666
+   "start": 85.4,
+   "dur": 9.433333333333334
   }
  ],
  "lines": [
   {
    "text": "An empty treatment room still costs money.",
-   "hold": 0.4,
+   "hold": 0.45,
    "onScreen": true,
-   "start": 0.1,
-   "end": 3.1,
+   "measured": 2.641,
+   "start": 0.2,
+   "end": 2.841,
    "beat": "open"
   },
   {
    "text": "Before you buy another device, ask what it takes to build a service around it.",
-   "start": 3.5,
-   "end": 10.088571428571427,
+   "hold": 0.4,
+   "measured": 4.885,
+   "start": 3.2910000000000004,
+   "end": 8.176,
    "beat": "open"
   },
   {
-   "text": "This is FunSculpting: minimally invasive body contouring, done in-office, under local anesthesia.",
-   "start": 11.15,
-   "end": 17.201428571428572,
+   "text": "No surgery center needed. It fits a treatment room you already have.",
+   "onScreen": true,
+   "measured": 4.772,
+   "start": 9.316666666666666,
+   "end": 14.088666666666667,
+   "beat": "room"
+  },
+  {
+   "text": "This is FunSculpting: minimally invasive body contouring, done awake, under local anesthesia.",
+   "say": "This is Fun Sculpting. Minimally invasive body contouring, done awake, under local anesthesia.",
+   "measured": 7.078,
+   "start": 15.15,
+   "end": 22.228,
    "beat": "reveal"
   },
   {
-   "text": "It comes with training for your provider.",
+   "text": "No heat. No freezing. A vibration-assisted cannula physically removes the fat.",
+   "say": "No heat. No freezing. A vibration assisted cannula physically removes the fat.",
+   "onScreen": true,
+   "measured": 5.998,
+   "start": 23.283333333333335,
+   "end": 29.281333333333336,
+   "beat": "diff"
+  },
+  {
+   "text": "There’s no per-use fee. Disposables run about $250 a case.",
+   "say": "There’s no per use fee. Disposables run about two hundred fifty dollars a case.",
+   "onScreen": true,
+   "measured": 5.661,
+   "start": 30.35,
+   "end": 36.011,
+   "beat": "fees"
+  },
+  {
+   "text": "And it comes as a business in a box:",
+   "hold": 0.25,
+   "measured": 2.413,
+   "start": 37.083333333333336,
+   "end": 39.49633333333333,
+   "beat": "box"
+  },
+  {
+   "text": "training for your provider, through proctored cases in your office;",
+   "hold": 0.3,
+   "measured": 4.229,
+   "start": 39.74633333333333,
+   "end": 43.97533333333333,
+   "beat": "box"
+  },
+  {
+   "text": "front-desk phone and consult training;",
+   "say": "front desk phone and consult training;",
+   "hold": 0.3,
+   "measured": 2.454,
+   "start": 44.275333333333336,
+   "end": 46.72933333333334,
+   "beat": "box"
+  },
+  {
+   "text": "consent forms, and launch marketing.",
    "hold": 0.45,
-   "start": 18.283333333333335,
-   "end": 21.283333333333335,
+   "measured": 2.3,
+   "start": 47.029333333333334,
+   "end": 49.32933333333333,
    "beat": "box"
   },
   {
-   "text": "Front-desk phone scripts. Consent forms. Launch marketing.",
+   "text": "Your first patients may already be in your chart, like GLP-1 patients left with stubborn areas.",
+   "say": "Your first patients may already be in your chart. Like G L P one patients, left with stubborn areas.",
+   "measured": 7.357,
+   "start": 50.51666666666667,
+   "end": 57.87366666666667,
+   "beat": "patients"
+  },
+  {
+   "text": "One illustrative month, at $6,500 a case, with disposables and a $4,400 equipment payment.",
+   "say": "One illustrative month, at sixty five hundred dollars a case, with disposables and a forty four hundred dollar equipment payment.",
    "hold": 0.5,
-   "start": 21.733333333333334,
-   "end": 25.761904761904763,
-   "beat": "box"
-  },
-  {
-   "text": "Your team books the consults and reaches existing patients,",
-   "start": 26.261904761904763,
-   "end": 30.27904761904762,
-   "beat": "box"
-  },
-  {
-   "text": "like a weight-management patient left with a stubborn area.",
-   "hold": 0.5,
-   "start": 30.59904761904762,
-   "end": 34.88476190476191,
-   "beat": "box"
-  },
-  {
-   "text": "An illustrative month: $6,500 a case, $250 in disposables, $4,400 for equipment.",
-   "hold": 0.45,
-   "start": 36.199999999999996,
-   "end": 44.199999999999996,
+   "measured": 9.324,
+   "start": 59.00000000000001,
+   "end": 68.32400000000001,
    "beat": "econ"
   },
   {
-   "text": "Zero cases: minus $4,400. One case: $1,850 remains. Two: $8,100.",
+   "text": "Zero cases: minus $4,400. One: $1,850. Two: $8,100.",
+   "say": "Zero cases: minus forty four hundred. One: eighteen fifty. Two: eighty one hundred.",
    "hold": 0.5,
-   "start": 44.64999999999999,
-   "end": 52.552857142857135,
+   "measured": 6.448,
+   "start": 68.82400000000001,
+   "end": 75.27200000000002,
    "beat": "econ"
   },
   {
-   "text": "All before labor and other overhead.",
-   "hold": 0.4,
-   "start": 53.052857142857135,
-   "end": 55.624285714285705,
-   "beat": "econ"
-  },
-  {
-   "text": "Pricing, volume and payment terms vary. On your call, we model break-even with your actual costs.",
-   "start": 56.0242857142857,
-   "end": 63.92999999999999,
+   "text": "Before labor and overhead. Pricing, volume and terms vary, and your call models break-even with your actual costs.",
+   "say": "Before labor and overhead. Pricing, volume and terms vary, and your call models break even with your actual costs.",
+   "measured": 8.523,
+   "start": 75.77200000000002,
+   "end": 84.29500000000002,
    "beat": "econ"
   },
   {
    "text": "Book a Practice Growth Call.",
    "hold": 0.3,
    "onScreen": true,
-   "start": 65.28333333333333,
-   "end": 67.42619047619047,
+   "measured": 1.697,
+   "start": 85.75,
+   "end": 87.447,
    "beat": "close"
   },
   {
    "text": "We’ll model the case volume, staffing, and launch plan for your practice.",
    "onScreen": true,
-   "start": 67.72619047619047,
-   "end": 73.18904761904761,
+   "measured": 4.78,
+   "start": 87.747,
+   "end": 92.527,
    "beat": "close"
   }
  ],
- "total": 75.5
+ "total": 94.83333333333334
 }
