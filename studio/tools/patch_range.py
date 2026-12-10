@@ -3,7 +3,7 @@ usage: python3 tools/patch_range.py <Composition> <picture.mp4> <first> <last>""
 import os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import render as R
-comp, m, a, b = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
+comp, m, a, b = sys.argv[1], os.path.abspath(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
 p = m + f'.patch_{a}_{b}.mp4'
 R.picture(comp, p, frames=(a, b))
 new = m + '.new.mp4'
