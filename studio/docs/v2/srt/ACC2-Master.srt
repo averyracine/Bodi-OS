@@ -1,38 +1,47 @@
 1
-00:00:00,600 --> 00:00:06,153
-According to the company’s account, a car
-accident injured a dermatologist’s hand.
+00:00:00,600 --> 00:00:08,648
+According to the company’s account, a dermatologist
+was badly hurt in a car accident on the Autobahn.
 
 2
-00:00:06,983 --> 00:00:11,948
-That injury made a movement he
-relied on in practice difficult.
+00:00:09,750 --> 00:00:16,166
+Afterward, he could barely make the
+back-and-forth stroke liposuction depends on.
 
 3
-00:00:14,033 --> 00:00:18,569
-Could a machine do what
-his hand used to do?
+00:00:16,236 --> 00:00:19,159
+He was facing the loss of his practice.
 
 4
-00:00:24,983 --> 00:00:31,982
-By hand, the cannula is driven back
-and forth, two to four inches a stroke.
+00:00:20,400 --> 00:00:25,497
+So he asked engineers: could a
+machine do what his hand used to do?
 
 5
-00:00:33,332 --> 00:00:39,313
-The device’s handpiece adds its own
-small, fast motion at the cannula tip.
+00:00:27,250 --> 00:00:33,229
+By hand, the cannula travels back and
+forth, two to four inches a stroke.
 
 6
-00:00:40,663 --> 00:00:42,628
-That idea became FunSculpting.
+00:00:33,979 --> 00:00:38,279
+The engineers went through
+close to two hundred designs.
 
 7
-00:00:44,983 --> 00:00:50,965
+00:00:38,629 --> 00:00:45,222
+The result: a handpiece that adds its own
+small, fast motion at the cannula tip.
+
+8
+00:00:45,972 --> 00:00:48,613
+That idea became FunSculpting.
+
+9
+00:00:50,417 --> 00:00:55,569
 See the device, and walk through how
 the service would fit your practice.
 
-8
-00:00:51,215 --> 00:00:53,608
+10
+00:00:55,819 --> 00:00:58,124
 Book a Practice Growth Call.
 
