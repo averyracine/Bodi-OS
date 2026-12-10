@@ -85,8 +85,18 @@ export const V2Film: React.FC<V2FilmProps> = ({film, layer = 'all', audio}) => {
         })}
         <Captions lines={tlv.lines} />
         {hasAudio && layer !== 'text' && <Audio src={staticFile(audio!)} />}
+        {hasAudio && SCRATCH_VOICE && layer !== 'text' && <ScratchTag />}
       </AbsoluteFill>
     </TextCtx.Provider>
+  );
+};
+/** While the narration is a synthetic stand-in, every frame says so (picture layer, top right). */
+export const SCRATCH_VOICE = true;
+const ScratchTag: React.FC = () => {
+  const {px} = usePx();
+  return (
+    <div style={{position: 'absolute', right: px(36), top: px(32), fontFamily: FONT.display, fontWeight: 600, fontSize: px(30), color: K.white,
+      background: 'rgba(162,59,42,0.9)', padding: `${px(6)}px ${px(16)}px`, borderRadius: px(6)}}>Scratch AI voice · not final</div>
   );
 };
 export const v2Duration = (film: string) => timeline(V2_REGISTRY[film].beats).total;
@@ -97,8 +107,8 @@ export const EndCard: React.FC<{dur: number; headline: string; support: string; 
     const t = useSec(); const {px, v, w} = usePx();
     const a = tl(t, inAt - 0.4, inAt + 0.3, 0, 1, glide);
     const b = tl(t, supportAt - 0.2, supportAt + 0.4, 0, 1, glide);
-    const head = <div key="h" style={{fontFamily: FONT.display, fontWeight: 600, fontSize: px(72), color: K.charcoal, lineHeight: 1.08, letterSpacing: '-0.02em', textAlign: 'center', textWrap: 'balance' as any, opacity: supportFirst ? b : a}}>{headline}</div>;
-    const sup = <div key="s" style={{fontFamily: FONT.display, fontWeight: 500, fontSize: px(48), color: K.slate, lineHeight: 1.18, letterSpacing: '-0.01em', textAlign: 'center', textWrap: 'balance' as any, opacity: supportFirst ? a : b, marginTop: px(supportFirst ? 0 : 30), marginBottom: px(supportFirst ? 30 : 0)}}>{support}</div>;
+    const head = <div key="h" style={{fontFamily: FONT.display, fontWeight: 650, fontSize: px(v ? 96 : 88), color: K.charcoal, lineHeight: 1.06, letterSpacing: '-0.02em', textAlign: 'center', textWrap: 'balance' as any, opacity: supportFirst ? b : a}}>{headline}</div>;
+    const sup = <div key="s" style={{fontFamily: FONT.display, fontWeight: 500, fontSize: px(56), color: K.slate, lineHeight: 1.18, letterSpacing: '-0.01em', textAlign: 'center', textWrap: 'balance' as any, opacity: supportFirst ? a : b, marginTop: px(supportFirst ? 0 : 30), marginBottom: px(supportFirst ? 30 : 0)}}>{support}</div>;
     return (
       <AbsoluteFill>
         <Plate shot="device" dur={dur} from={1.04} to={1.0} />

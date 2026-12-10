@@ -1,4 +1,68 @@
-# V2 handoff: Not Another Machine and The Accident
+# V3 handoff: webinar order, big type, scratch voice, rebuilt crash
+
+**Status:** review masters, not final. Final still needs:
+- a recorded narrator, which replaces the scratch voice;
+- Mike's sign-off on the PENDING lines;
+- the open claims in `01_SOURCE_LEDGER.md` (see "V3 additions").
+
+## What changed from V2, at the reviewer's request
+
+- **Easier to read.** One idea per screen. Key phrases are set at 96–130 px (at 1080), support lines at 52–60 px and qualifications at 40 px; V2 used 72 / 48 / 36. The small side ledger in "Business in a box" is gone. Each deliverable now gets the whole frame with a drawn icon, and an icon strip shows progress.
+- **Explained the way the webinars explain it.** Film 1 follows the order the live calls use (Fireflies: Physician Intro 11-13, Provider Webinars 12-07 and 12-09; V7.2 deck):
+  1. empty room;
+  2. no surgery center needed;
+  3. what it is;
+  4. no heat, no freezing, physical removal;
+  5. no per-use fee;
+  6. business in a box, plus the "medical school, not marketing" line;
+  7. the training path;
+  8. first patients already in your chart;
+  9. one illustrative month;
+  10. the call.
+  
+  The wording follows V7.2 and the Master FAQ wherever the live calls overstate (see "Claims left out").
+- **Longer, as approved.** Film 1 runs **113.4 s** and Film 2 **60.6 s**. The reviewer said a few minutes is fine, so the 65–75 s target from the V2 brief no longer applies to Film 1.
+- **The crash is rebuilt** as a top-down night-highway sequence:
+  - the car loses control, skids with tire marks, sparks along the guardrail and leaves the road;
+  - a white flash, then a cracked-glass cut to black;
+  - the aftermath: the car off the road with its hazard lights blinking.
+  
+  No people are shown, and it is labeled "Dramatization" throughout. Sound: road, a 2.6 s skid, the rail strike, the impact, tinnitus ring and hazard-relay ticks. "On the Autobahn" is now spoken, attributed as the company's account.
+- **Scratch voice installed.** Kokoro TTS (open weights, run locally, approved by the reviewer) with voice `am_michael`. Read rate is 141 wpm (Film 1) and 146 wpm (Film 2) while speaking. Every frame carries a red tag: **"Scratch AI voice · not final"**. Lines are measured from the synthesized audio, and the cut is re-timed to them (`tools/v2_voice.py` writes `measured.ts` per film).
+- **Mix:** Film 1 is −16.06 LUFS, Film 2 −16.09 LUFS. Both have a −1.5 dBFS ceiling, so true peak stays at or below −1 dBTP. Voice stems are pre-limiter float, and their peaks exceed 0 dBFS by design.
+
+## Claims left out (said live on calls, not supported for a film)
+
+The webinars include these claims, and V3 does not use any of them:
+- "FDA approved";
+- guaranteed 2–5 inch reduction;
+- "never had a death";
+- "20 guaranteed leads";
+- "one case pays for your device";
+- "no BMI restrictions";
+- 24–72 h recovery;
+- NPs/PAs "even in Texas";
+- stem-cell disease claims;
+- "no rupture of adipocytes".
+
+**Several are banned by the Master FAQ / NCP. They should come out of the live script too.**
+
+## Regenerate
+
+1. `python3 tools/v2_voice.py`: scratch voice, measured timings, timeline. Needs `pip install kokoro-onnx` and the two model files in `studio/tts/`, which are gitignored.
+2. `python3 audio/v2.py NAM2 --vo tts/out/NAM2/vo.wav` (and the same for ACC2).
+3. `tools/render_v2.sh`: writes masters, SRTs and stems to `renders/v3/`.
+
+**To swap in a real narrator:** record one file per line. Replace the per-line WAVs in `tts/out/<FILM>/`, or adapt `v2_voice.py` to read them. Re-run steps 2–3. The cut re-times itself.
+
+## Not done
+
+- **I have not listened to the scratch voice or the mix.** There is no audio playback here, so pronunciation and balance need a human pass ("Fun Sculpting", "G L P one" and the dollar amounts are spelled out for the TTS).
+- **Cutdowns:** still waiting for review of these masters.
+
+---
+
+# (History) V2 handoff: Not Another Machine and The Accident
 
 **Status:** review masters. These are not final. Three things block final:
 - the voice is not recorded;

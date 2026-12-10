@@ -131,13 +131,13 @@ const World: React.FC<{t: number; camX: number; camY: number; zoom: number; rot:
             const age = (t - 5.05) / 0.65; const a = hash(i) * Math.PI * 0.9 - 0.2; const r = age * (2 + hash(i + 3) * 5);
             return <circle key={i} cx={RAIL_R + Math.cos(a) * r * 0.6} cy={yHit + Math.sin(a) * r} r={0.08 + 0.12 * (1 - age)} fill="url(#sparkG)" opacity={1 - age} />;
           })}
-          <g transform={`translate(${cx},${cy}) rotate(${-yaw})`}>
+          <g transform={`translate(${cx},${cy}) rotate(${yaw})`}>
             <Car lightsOn={1} hazard={hazard} brake={brake} />
           </g>
           {/* dust after leaving the road */}
           {tSim > 5.2 && Array.from({length: 18}, (_, i) => {
-            const age = Math.min(1, (t - 5.2) / 3); const r = 1 + hash(i) * 3 + age * 3;
-            return <circle key={`d${i}`} cx={cx - 2 + hash(i + 1) * 4} cy={cy - 3 + hash(i + 2) * 5} r={r} fill="rgba(150,160,170,0.05)" />;
+            const age = Math.min(1, (t - 5.2) / 3); const r = 0.6 + hash(i) * 1.6 + age * 1.4;
+            return <circle key={`d${i}`} cx={cx - 3 + hash(i + 1) * 4} cy={cy - 4 + hash(i + 2) * 5} r={r} fill="rgba(150,160,170,0.022)" />;
           })}
         </g>
       </svg>
@@ -174,13 +174,13 @@ const Crack: React.FC<{a: number; w: number; h: number}> = ({a, w, h}) => {
 
 export const Crash: React.FC<{dur: number}> = ({dur}) => {
   const t = useSec(); const {v, w, h} = usePx();
-  const k0 = v ? h / 34 : h / 26;
+  const k0 = v ? h / 30 : h / 21;
   let body: React.ReactNode;
   if (t < IMPACT) {
     // chase camera: locked ahead of the car while cruising, then lets the car slide forward and right in frame
-    const lock = Math.min(t, 3.0);
-    const camY = carY(lock) + (v ? 7 : 5) + (carY(t) - carY(lock)) * 0.55;
-    const camX = kf(t, [0, 3.0, IMPACT], [v ? 5.6 : 6.5, v ? 5.6 : 6.5, v ? 10.5 : 10.5]);
+    // follows the car: the look-ahead shrinks as it slows, and the frame drifts right with the slide
+    const camY = carY(t) + kf(t, [0, 2.4, 4.7, IMPACT], v ? [3.0, 3.0, 2.0, 1.0] : [4.5, 4.5, 2.5, 1.0]);
+    const camX = (v ? 0.3 : 0.4) * LANE + (v ? 0.7 : 0.6) * carX(t) + (v ? 0 : 1.2);
     const zoom = kf(t, [0, 2.4, IMPACT], [1.0, 1.0, v ? 0.92 : 0.86]);
     const sh = tl(t, 4.9, IMPACT) * 0.6;
     const rot = kf(t, [0, 2.4, IMPACT], [0, 0, -4]) + Math.sin(t * 61) * sh;

@@ -104,6 +104,19 @@ I did not open or reproduce credentials. The handoff doc's CRM login lines and t
 - **Dr. Dean:** the on-camera operator in ads. Mike never operates on camera ("00_WHAT IS IN HERE").
 - **Narrator:** not recorded yet. See the handoff.
 
+## V3 additions (webinar order)
+| Line | Source | Status |
+|---|---|---|
+| "No surgery center needed. It fits a treatment room you already have." | Webinar (Physician Intro 11-13; Provider Webinar 12-07: "You don't need… a surgery center… an 8 by 8 treatment room"); MFAQ Q53–54 | Webinar wording. On-screen qualifier: "Facility requirements vary by state." **PENDING Mike** |
+| "No heat. No freezing. A vibration-assisted cannula physically removes the fat." | MFAQ #1 (vibration-assisted handpiece), #9 (no RF, laser or ultrasound energy); webinar "rip, tear, cut, heat or freeze" | Sourced |
+| "There's no per-use fee. Disposables run about $250 a case." | MFAQ #52, #58 | Sourced |
+| "You went to medical school to practice medicine, not marketing." | Provider Webinar 12-07 ("…to be a medical doctor, not a marketing guru") | Paraphrase of a live line; positioning, not a factual claim |
+| Training: 40 h coursework, 10 procedure videos, 2 supervised live cases, 4 proctored cases in your office | MFAQ #22 | Sourced |
+| "Your first patients may already be in your chart, like GLP-1 patients left with stubborn areas." | NCP; V9; MFAQ #36 caveat on screen | Sourced as a practice activity |
+| Autobahn (spoken) | MIKE; STORY | Company's account. **Now used**, at the reviewer's request, inside the attribution "According to the company's account". |
+| "He was facing the loss of his practice." | V7.2 / MIKE decks | Company's account (decks only; not said on calls) |
+| "Close to two hundred designs" | MIKE ("nearly 200"); MFAQ #10 | Sourced (company account) |
+
 ## Device assets inventory
 | Asset | Where | Used in V2 |
 |---|---|---|

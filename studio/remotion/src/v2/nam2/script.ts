@@ -48,11 +48,18 @@ const SCRIPT: Beat[] = [
     {text: 'training for your provider, through proctored cases in your office;', hold: 0.3},
     {text: 'front-desk phone and consult training;', say: 'front desk phone and consult training;', hold: 0.3},
     {text: 'consent forms, and launch marketing.', hold: 0.45},
+    // webinar 12-07: "You went to med school to be a medical doctor, not a marketing guru."
+    {text: 'You went to medical school to practice medicine, not marketing.', hold: 0.5, onScreen: true},
+  ]},
+  {id: 'training', scene: 'training', lines: [
+    // MFAQ #22: 40 h didactic → 10 procedural videos → 2 supervised live cases → 4 proctored cases at the practice
+    {text: 'Training goes step by step: forty hours of coursework, ten procedure videos, two supervised live cases,', hold: 0.2},
+    {text: 'then four proctored cases in your own office.', hold: 0.4},
   ]},
   {id: 'patients', scene: 'patients', lines: [
     // V9 / NCP: GLP-1 and hormone patients already in the database; MFAQ #36 caveat shown on screen
     {text: 'Your first patients may already be in your chart, like GLP-1 patients left with stubborn areas.',
-      say: 'Your first patients may already be in your chart. Like G L P one patients, left with stubborn areas.'},
+      say: 'Your first patients may already be in your chart. Like G L P one patients, left with stubborn areas.', hold: 1.6},
   ]},
   {id: 'econ', scene: 'econ', lead: 0.4, tail: 0.8, lines: [
     {text: 'One illustrative month, at $6,500 a case, with disposables and a $4,400 equipment payment.',
@@ -60,7 +67,7 @@ const SCRIPT: Beat[] = [
     {text: 'Zero cases: minus $4,400. One: $1,850. Two: $8,100.',
       say: 'Zero cases: minus forty four hundred. One: eighteen fifty. Two: eighty one hundred.', hold: 0.5},
     {text: 'Before labor and overhead. Pricing, volume and terms vary, and your call models break-even with your actual costs.',
-      say: 'Before labor and overhead. Pricing, volume and terms vary, and your call models break even with your actual costs.'},
+      say: 'Before labor and overhead. Pricing, volume and terms vary, and your call models break even with your actual costs.', onScreen: true},
   ]},
   {id: 'close', scene: 'close', tail: 2.0, lines: [
     {text: 'Book a Practice Growth Call.', hold: 0.3, onScreen: true},

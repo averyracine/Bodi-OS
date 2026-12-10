@@ -98,10 +98,34 @@
      "text": "consent forms, and launch marketing.",
      "hold": 0.45,
      "measured": 2.3
+    },
+    {
+     "text": "You went to medical school to practice medicine, not marketing.",
+     "hold": 0.5,
+     "onScreen": true,
+     "measured": 4.094
     }
    ],
    "start": 36.733333333333334,
-   "dur": 13.433333333333334
+   "dur": 18.033333333333335
+  },
+  {
+   "id": "training",
+   "scene": "training",
+   "lines": [
+    {
+     "text": "Training goes step by step: forty hours of coursework, ten procedure videos, two supervised live cases,",
+     "hold": 0.2,
+     "measured": 8.088
+    },
+    {
+     "text": "then four proctored cases in your own office.",
+     "hold": 0.4,
+     "measured": 3.271
+    }
+   ],
+   "start": 54.766666666666666,
+   "dur": 12.7
   },
   {
    "id": "patients",
@@ -110,11 +134,12 @@
     {
      "text": "Your first patients may already be in your chart, like GLP-1 patients left with stubborn areas.",
      "say": "Your first patients may already be in your chart. Like G L P one patients, left with stubborn areas.",
+     "hold": 1.6,
      "measured": 7.357
     }
    ],
-   "start": 50.16666666666667,
-   "dur": 8.433333333333334
+   "start": 67.46666666666667,
+   "dur": 9.7
   },
   {
    "id": "econ",
@@ -137,10 +162,11 @@
     {
      "text": "Before labor and overhead. Pricing, volume and terms vary, and your call models break-even with your actual costs.",
      "say": "Before labor and overhead. Pricing, volume and terms vary, and your call models break even with your actual costs.",
+     "onScreen": true,
      "measured": 8.523
     }
    ],
-   "start": 58.60000000000001,
+   "start": 77.16666666666667,
    "dur": 26.8
   },
   {
@@ -160,7 +186,7 @@
      "measured": 4.78
     }
    ],
-   "start": 85.4,
+   "start": 103.96666666666667,
    "dur": 9.433333333333334
   }
  ],
@@ -250,11 +276,37 @@
    "beat": "box"
   },
   {
+   "text": "You went to medical school to practice medicine, not marketing.",
+   "hold": 0.5,
+   "onScreen": true,
+   "measured": 4.094,
+   "start": 49.779333333333334,
+   "end": 53.873333333333335,
+   "beat": "box"
+  },
+  {
+   "text": "Training goes step by step: forty hours of coursework, ten procedure videos, two supervised live cases,",
+   "hold": 0.2,
+   "measured": 8.088,
+   "start": 55.11666666666667,
+   "end": 63.20466666666667,
+   "beat": "training"
+  },
+  {
+   "text": "then four proctored cases in your own office.",
+   "hold": 0.4,
+   "measured": 3.271,
+   "start": 63.404666666666664,
+   "end": 66.67566666666666,
+   "beat": "training"
+  },
+  {
    "text": "Your first patients may already be in your chart, like GLP-1 patients left with stubborn areas.",
    "say": "Your first patients may already be in your chart. Like G L P one patients, left with stubborn areas.",
+   "hold": 1.6,
    "measured": 7.357,
-   "start": 50.51666666666667,
-   "end": 57.87366666666667,
+   "start": 67.81666666666666,
+   "end": 75.17366666666666,
    "beat": "patients"
   },
   {
@@ -262,8 +314,8 @@
    "say": "One illustrative month, at sixty five hundred dollars a case, with disposables and a forty four hundred dollar equipment payment.",
    "hold": 0.5,
    "measured": 9.324,
-   "start": 59.00000000000001,
-   "end": 68.32400000000001,
+   "start": 77.56666666666668,
+   "end": 86.89066666666668,
    "beat": "econ"
   },
   {
@@ -271,16 +323,17 @@
    "say": "Zero cases: minus forty four hundred. One: eighteen fifty. Two: eighty one hundred.",
    "hold": 0.5,
    "measured": 6.448,
-   "start": 68.82400000000001,
-   "end": 75.27200000000002,
+   "start": 87.39066666666668,
+   "end": 93.83866666666668,
    "beat": "econ"
   },
   {
    "text": "Before labor and overhead. Pricing, volume and terms vary, and your call models break-even with your actual costs.",
    "say": "Before labor and overhead. Pricing, volume and terms vary, and your call models break even with your actual costs.",
+   "onScreen": true,
    "measured": 8.523,
-   "start": 75.77200000000002,
-   "end": 84.29500000000002,
+   "start": 94.33866666666668,
+   "end": 102.86166666666668,
    "beat": "econ"
   },
   {
@@ -288,18 +341,18 @@
    "hold": 0.3,
    "onScreen": true,
    "measured": 1.697,
-   "start": 85.75,
-   "end": 87.447,
+   "start": 104.31666666666666,
+   "end": 106.01366666666667,
    "beat": "close"
   },
   {
    "text": "We’ll model the case volume, staffing, and launch plan for your practice.",
    "onScreen": true,
    "measured": 4.78,
-   "start": 87.747,
-   "end": 92.527,
+   "start": 106.31366666666666,
+   "end": 111.09366666666666,
    "beat": "close"
   }
  ],
- "total": 94.83333333333334
+ "total": 113.4
 }

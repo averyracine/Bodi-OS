@@ -4,7 +4,7 @@
 # usage: tools/render_v2.sh [NAM2|ACC2 ...]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-OUT=renders/v2; mkdir -p "$OUT/stems"
+OUT=${V2_OUT:-renders/v3}; mkdir -p "$OUT/stems"
 FILMS=${*:-NAM2 ACC2}
 node --experimental-strip-types --no-warnings remotion/scripts/v2timeline.mjs timeline/v2 > "$OUT/timing.txt"
 for F in $FILMS; do
