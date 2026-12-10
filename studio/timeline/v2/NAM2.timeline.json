@@ -1,0 +1,191 @@
+{
+ "beats": [
+  {
+   "id": "open",
+   "scene": "open",
+   "lead": 0.1,
+   "lines": [
+    {
+     "text": "An empty treatment room still costs money.",
+     "hold": 0.4,
+     "onScreen": true
+    },
+    {
+     "text": "Before you buy another device, ask what it takes to build a service around it."
+    }
+   ],
+   "start": 0,
+   "dur": 10.8
+  },
+  {
+   "id": "reveal",
+   "scene": "reveal",
+   "min": 7,
+   "lines": [
+    {
+     "text": "This is FunSculpting: minimally invasive body contouring, done in-office, under local anesthesia."
+    }
+   ],
+   "start": 10.8,
+   "dur": 7.133333333333334
+  },
+  {
+   "id": "box",
+   "scene": "box",
+   "lines": [
+    {
+     "text": "It comes with training for your provider.",
+     "hold": 0.45
+    },
+    {
+     "text": "Front-desk phone scripts. Consent forms. Launch marketing.",
+     "hold": 0.5
+    },
+    {
+     "text": "Your team books the consults and reaches existing patients,"
+    },
+    {
+     "text": "like a weight-management patient left with a stubborn area.",
+     "hold": 0.5
+    }
+   ],
+   "start": 17.933333333333334,
+   "dur": 17.866666666666667
+  },
+  {
+   "id": "econ",
+   "scene": "econ",
+   "lead": 0.4,
+   "tail": 0.7,
+   "lines": [
+    {
+     "text": "An illustrative month: $6,500 a case, $250 in disposables, $4,400 for equipment.",
+     "hold": 0.45
+    },
+    {
+     "text": "Zero cases: minus $4,400. One case: $1,850 remains. Two: $8,100.",
+     "hold": 0.5
+    },
+    {
+     "text": "All before labor and other overhead.",
+     "hold": 0.4
+    },
+    {
+     "text": "Pricing, volume and payment terms vary. On your call, we model break-even with your actual costs."
+    }
+   ],
+   "start": 35.8,
+   "dur": 29.133333333333333
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "tail": 2,
+   "lines": [
+    {
+     "text": "Book a Practice Growth Call.",
+     "hold": 0.3,
+     "onScreen": true
+    },
+    {
+     "text": "We’ll model the case volume, staffing, and launch plan for your practice.",
+     "onScreen": true
+    }
+   ],
+   "start": 64.93333333333334,
+   "dur": 10.566666666666666
+  }
+ ],
+ "lines": [
+  {
+   "text": "An empty treatment room still costs money.",
+   "hold": 0.4,
+   "onScreen": true,
+   "start": 0.1,
+   "end": 3.1,
+   "beat": "open"
+  },
+  {
+   "text": "Before you buy another device, ask what it takes to build a service around it.",
+   "start": 3.5,
+   "end": 10.088571428571427,
+   "beat": "open"
+  },
+  {
+   "text": "This is FunSculpting: minimally invasive body contouring, done in-office, under local anesthesia.",
+   "start": 11.15,
+   "end": 17.201428571428572,
+   "beat": "reveal"
+  },
+  {
+   "text": "It comes with training for your provider.",
+   "hold": 0.45,
+   "start": 18.283333333333335,
+   "end": 21.283333333333335,
+   "beat": "box"
+  },
+  {
+   "text": "Front-desk phone scripts. Consent forms. Launch marketing.",
+   "hold": 0.5,
+   "start": 21.733333333333334,
+   "end": 25.761904761904763,
+   "beat": "box"
+  },
+  {
+   "text": "Your team books the consults and reaches existing patients,",
+   "start": 26.261904761904763,
+   "end": 30.27904761904762,
+   "beat": "box"
+  },
+  {
+   "text": "like a weight-management patient left with a stubborn area.",
+   "hold": 0.5,
+   "start": 30.59904761904762,
+   "end": 34.88476190476191,
+   "beat": "box"
+  },
+  {
+   "text": "An illustrative month: $6,500 a case, $250 in disposables, $4,400 for equipment.",
+   "hold": 0.45,
+   "start": 36.199999999999996,
+   "end": 44.199999999999996,
+   "beat": "econ"
+  },
+  {
+   "text": "Zero cases: minus $4,400. One case: $1,850 remains. Two: $8,100.",
+   "hold": 0.5,
+   "start": 44.64999999999999,
+   "end": 52.552857142857135,
+   "beat": "econ"
+  },
+  {
+   "text": "All before labor and other overhead.",
+   "hold": 0.4,
+   "start": 53.052857142857135,
+   "end": 55.624285714285705,
+   "beat": "econ"
+  },
+  {
+   "text": "Pricing, volume and payment terms vary. On your call, we model break-even with your actual costs.",
+   "start": 56.0242857142857,
+   "end": 63.92999999999999,
+   "beat": "econ"
+  },
+  {
+   "text": "Book a Practice Growth Call.",
+   "hold": 0.3,
+   "onScreen": true,
+   "start": 65.28333333333333,
+   "end": 67.42619047619047,
+   "beat": "close"
+  },
+  {
+   "text": "We’ll model the case volume, staffing, and launch plan for your practice.",
+   "onScreen": true,
+   "start": 67.72619047619047,
+   "end": 73.18904761904761,
+   "beat": "close"
+  }
+ ],
+ "total": 75.5
+}

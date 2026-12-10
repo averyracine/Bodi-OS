@@ -1,0 +1,142 @@
+{
+ "beats": [
+  {
+   "id": "road",
+   "scene": "road",
+   "lead": 0.6,
+   "min": 6,
+   "lines": [
+    {
+     "text": "According to the company’s account, a car accident injured a dermatologist’s hand."
+    }
+   ],
+   "start": 0,
+   "dur": 6.633333333333334
+  },
+  {
+   "id": "grip",
+   "scene": "grip",
+   "min": 6,
+   "lines": [
+    {
+     "text": "That injury made a movement he relied on in practice difficult."
+    }
+   ],
+   "start": 6.633333333333334,
+   "dur": 6
+  },
+  {
+   "id": "question",
+   "scene": "question",
+   "lead": 0.8,
+   "min": 12,
+   "tail": 1.5,
+   "lines": [
+    {
+     "text": "Could a machine do what his hand used to do?",
+     "gap": 0.6,
+     "onScreen": true
+    }
+   ],
+   "start": 12.633333333333333,
+   "dur": 12
+  },
+  {
+   "id": "design",
+   "scene": "design",
+   "min": 20,
+   "tail": 1.6,
+   "lines": [
+    {
+     "text": "By hand, the cannula is driven back and forth, two to four inches a stroke.",
+     "hold": 1.6
+    },
+    {
+     "text": "The device’s handpiece adds its own small, fast motion at the cannula tip.",
+     "hold": 1.6
+    },
+    {
+     "text": "That idea became FunSculpting."
+    }
+   ],
+   "start": 24.633333333333333,
+   "dur": 20
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "tail": 2.6,
+   "lines": [
+    {
+     "text": "See the device, and walk through how the service would fit your practice.",
+     "hold": 0.5,
+     "onScreen": true
+    },
+    {
+     "text": "Book a Practice Growth Call.",
+     "onScreen": true
+    }
+   ],
+   "start": 44.63333333333333,
+   "dur": 11.633333333333333
+  }
+ ],
+ "lines": [
+  {
+   "text": "According to the company’s account, a car accident injured a dermatologist’s hand.",
+   "start": 0.6,
+   "end": 5.902857142857142,
+   "beat": "road"
+  },
+  {
+   "text": "That injury made a movement he relied on in practice difficult.",
+   "start": 6.983333333333333,
+   "end": 11.697619047619048,
+   "beat": "grip"
+  },
+  {
+   "text": "Could a machine do what his hand used to do?",
+   "gap": 0.6,
+   "onScreen": true,
+   "start": 14.033333333333333,
+   "end": 18.31904761904762,
+   "beat": "question"
+  },
+  {
+   "text": "By hand, the cannula is driven back and forth, two to four inches a stroke.",
+   "hold": 1.6,
+   "start": 24.983333333333334,
+   "end": 31.73190476190476,
+   "beat": "design"
+  },
+  {
+   "text": "The device’s handpiece adds its own small, fast motion at the cannula tip.",
+   "hold": 1.6,
+   "start": 33.33190476190477,
+   "end": 39.06333333333334,
+   "beat": "design"
+  },
+  {
+   "text": "That idea became FunSculpting.",
+   "start": 40.66333333333334,
+   "end": 42.377619047619056,
+   "beat": "design"
+  },
+  {
+   "text": "See the device, and walk through how the service would fit your practice.",
+   "hold": 0.5,
+   "onScreen": true,
+   "start": 44.983333333333334,
+   "end": 50.71476190476191,
+   "beat": "close"
+  },
+  {
+   "text": "Book a Practice Growth Call.",
+   "onScreen": true,
+   "start": 51.21476190476191,
+   "end": 53.35761904761905,
+   "beat": "close"
+  }
+ ],
+ "total": 56.266666666666666
+}
