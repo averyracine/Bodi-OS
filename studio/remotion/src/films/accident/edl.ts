@@ -10,10 +10,11 @@ export const master: Shot[] = [
 /** 30 s social cut (30.0 s): crash, injury, the idea, the motion, the line, the brand. */
 export const cut30: Shot[] = [
   {scene: 'road', dur: 8.8},
-  {scene: 'embankment', in: 3.4, dur: 4.0},
+  {scene: 'embankment', in: 3.4, dur: 4.6},
   {scene: 'signal', in: 1.6, dur: 3.4},
-  {scene: 'motion', in: 0.4, dur: 4.2},
-  {scene: 'necessity', in: 0.6, dur: 3.6},
-  {scene: 'exists', dur: 3.0},
+  // QA: the motion shot carries the cut; the two type-on-black beats are kept short
+  {scene: 'motion', in: 0.4, dur: 5.4},
+  {scene: 'necessity', in: 2.6, dur: 2.0},
+  {scene: 'exists', dur: 2.8},
   {scene: 'end', dur: 3.0},
 ];

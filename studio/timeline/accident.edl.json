@@ -7,7 +7,7 @@
   {
    "scene": "embankment",
    "in": 3.4,
-   "dur": 4
+   "dur": 4.6
   },
   {
    "scene": "signal",
@@ -17,16 +17,16 @@
   {
    "scene": "motion",
    "in": 0.4,
-   "dur": 4.2
+   "dur": 5.4
   },
   {
    "scene": "necessity",
-   "in": 0.6,
-   "dur": 3.6
+   "in": 2.6,
+   "dur": 2
   },
   {
    "scene": "exists",
-   "dur": 3
+   "dur": 2.8
   },
   {
    "scene": "end",
