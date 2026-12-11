@@ -169,6 +169,29 @@ def acc2_modules():
     return M
 
 
+
+# ---- PRE (pre-meeting film): warm, conversational bed; a soft tick and note at each new idea ---------------
+def pre_modules():
+    chords = {'hello': Gmaj, 'problem': Em, 'who': Gmaj, 'what': Dmaj, 'motion': Bm, 'own': Gmaj, 'math': Em,
+              'patients': Gmaj, 'box': Dmaj, 'qa': Bm, 'timeline': Gmaj, 'proof': Dmaj, 'close': Dmaj}
+    notes = [62, 66, 69, 71, 74, 69]
+
+    def make(name):
+        def mod(p):
+            L = p['lines']; d = p['dur']
+            ev = [A(0, d, 'room_tone', level=-46), B(PAD, 0.0, d, chords[name], 24)]
+            if name in ('who', 'close', 'proof'): ev.append(B(STR, 0.0, d, chords[name], 30))
+            if name == 'hello': ev.append(S(0.2, 'shimmer', gain=0.4))
+            for i, l in enumerate(L):
+                if i or name not in ('hello',):
+                    ev += [S(l['start'] - 0.05, 'tick', gain=0.6), N(PIANO, l['start'], 1.8, notes[i % len(notes)], 28)]
+            if name == 'close':
+                ev += [N(PIANO, L[-1]['start'], 3.5, 62, 36), N(PIANO, L[-1]['start'] + 0.5, 3.5, 66, 32), N(PIANO, L[-1]['end'] + 0.4, 3.5, 74, 30)]
+            return ev
+        return mod
+    return {k: make(k) for k in chords}
+
+
 EXTRA_SFX = dict(E.ACC_SFX, skid_long=lambda a: sfx.skid(2.6))
 EXTRA_AMB = dict(E.ACC_AMB, osc_soft=lambda d, a: sfx.oscillation(d, hz=2.2, level=-36))
 
@@ -192,7 +215,7 @@ def run(film, vo_path=None):
     beats, lines, total = tl['beats'], tl['lines'], tl['total']
     shots = [{'scene': b['scene'], 'dur': b['dur'], 'props': {'dur': b['dur'], 'lines': [dict(l, start=l['start'] - b['start'], end=l['end'] - b['start']) for l in lines if l['beat'] == b['id']]}}
              for b in beats]
-    modules = {'NAM2': nam2_modules, 'ACC2': acc2_modules}[film]()
+    modules = {'NAM2': nam2_modules, 'ACC2': acc2_modules, 'PRE': pre_modules}[film]()
     stems, cue, _ = E.build(shots, modules, EXTRA_SFX, EXTRA_AMB)
     n = secs(total + 0.05)
     duck_bed = vo_envelope(lines, total, -9.0)

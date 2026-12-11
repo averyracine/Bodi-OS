@@ -1,0 +1,649 @@
+{
+ "beats": [
+  {
+   "id": "hello",
+   "scene": "hello",
+   "lead": 0.5,
+   "lines": [
+    {
+     "text": "Hi, I’m Avery Racine with FunSculpting.",
+     "hold": 0.3,
+     "measured": 2.932
+    },
+    {
+     "text": "Before we talk, here’s the short version of who we are and what we do, so our time together goes to your practice.",
+     "hold": 0.5,
+     "measured": 7.557
+    }
+   ],
+   "start": 0,
+   "dur": 12.2
+  },
+  {
+   "id": "problem",
+   "scene": "problem",
+   "lines": [
+    {
+     "text": "Most practices already own a device that never got used.",
+     "hold": 0.5,
+     "onScreen": true,
+     "measured": 4.337
+    },
+    {
+     "text": "That’s rarely a pricing problem. It’s an implementation problem.",
+     "hold": 0.6,
+     "onScreen": true,
+     "measured": 4.261
+    }
+   ],
+   "start": 12.2,
+   "dur": 10.433333333333334
+  },
+  {
+   "id": "who",
+   "scene": "who",
+   "lines": [
+    {
+     "text": "FunSculpting is distributed by Inspiring Physicians Worldwide.",
+     "hold": 0.3,
+     "measured": 4.691
+    },
+    {
+     "text": "More than five hundred fifty systems are placed, across nine medical specialties.",
+     "hold": 0.5,
+     "onScreen": true,
+     "measured": 5.791
+    }
+   ],
+   "start": 22.633333333333333,
+   "dur": 12.033333333333333
+  },
+  {
+   "id": "what",
+   "scene": "what",
+   "lines": [
+    {
+     "text": "It’s minimally invasive body contouring, in your own treatment room, under local tumescent anesthesia, with the patient awake.",
+     "hold": 0.4,
+     "measured": 9.058
+    },
+    {
+     "text": "A typical abdomen-and-flanks case takes about ninety minutes, performed by a trained NP, PA, MD or DO.",
+     "hold": 0.5,
+     "measured": 8.328
+    }
+   ],
+   "start": 34.666666666666664,
+   "dur": 19.033333333333335
+  },
+  {
+   "id": "motion",
+   "scene": "motion",
+   "lines": [
+    {
+     "text": "The technology started with a dermatologist who could no longer make the standard liposuction stroke.",
+     "hold": 0.3,
+     "measured": 6.821
+    },
+    {
+     "text": "He worked with engineers on a new motion. After about two hundred iterations, the tip sweeps a volume instead of a line.",
+     "hold": 0.5,
+     "measured": 8.069
+    },
+    {
+     "text": "No heat, no laser, no ultrasound: mechanical motion, infiltration and aspiration.",
+     "hold": 0.4,
+     "onScreen": true,
+     "measured": 6.431
+    },
+    {
+     "text": "Most of the industry made the same motion faster. FunSculpting changed the motion itself.",
+     "hold": 0.6,
+     "onScreen": true,
+     "measured": 6.323
+    }
+   ],
+   "start": 53.7,
+   "dur": 30.2
+  },
+  {
+   "id": "own",
+   "scene": "own",
+   "lines": [
+    {
+     "text": "You own the system. No activation cards, no applicators to buy, and no per-use fee.",
+     "hold": 0.4,
+     "measured": 6.385
+    },
+    {
+     "text": "Disposables run about $250 a case, and the technology carries a two-year warranty.",
+     "say": "Disposables run about two hundred fifty dollars a case, and the technology carries a two year warranty.",
+     "hold": 0.5,
+     "measured": 7.218
+    }
+   ],
+   "start": 83.9,
+   "dur": 15.266666666666667
+  },
+  {
+   "id": "math",
+   "scene": "math",
+   "lead": 0.4,
+   "lines": [
+    {
+     "text": "Here’s the math, as an illustration. A typical case is $6,500. An example equipment payment is about $4,400 a month.",
+     "say": "Here’s the math, as an illustration. A typical case is sixty five hundred dollars. An example equipment payment is about forty four hundred a month.",
+     "hold": 0.4,
+     "measured": 10.717
+    },
+    {
+     "text": "One case a month covers that payment: covered, not profited.",
+     "hold": 0.4,
+     "measured": 4.052
+    },
+    {
+     "text": "Two cases leave about $8,100. Four, about $20,600.",
+     "say": "Two cases leave about eighty one hundred. Four, about twenty thousand six hundred.",
+     "hold": 0.4,
+     "measured": 5.762
+    },
+    {
+     "text": "That’s before labor, marketing, facility and other overhead, and your terms will vary.",
+     "hold": 0.4,
+     "onScreen": true,
+     "measured": 5.885
+    },
+    {
+     "text": "High ticket, low volume. You don’t need hundreds of patients. You need a handful.",
+     "hold": 0.6,
+     "onScreen": true,
+     "measured": 5.602
+    }
+   ],
+   "start": 99.16666666666667,
+   "dur": 35.03333333333333
+  },
+  {
+   "id": "patients",
+   "scene": "patients",
+   "lines": [
+    {
+     "text": "Your first patients are often already on your schedule.",
+     "hold": 0.3,
+     "onScreen": true,
+     "measured": 3.456
+    },
+    {
+     "text": "Weight-loss and GLP-1 patients are the most common starting point: they’ve lost the weight, and stubborn areas remain.",
+     "say": "Weight loss and G L P one patients are the most common starting point. They’ve lost the weight, and stubborn areas remain.",
+     "hold": 0.4,
+     "measured": 8.746
+    },
+    {
+     "text": "Med spas, hormone clinics and primary care practices add it the same way.",
+     "hold": 0.5,
+     "onScreen": true,
+     "measured": 5.384
+    }
+   ],
+   "start": 134.2,
+   "dur": 19.533333333333335
+  },
+  {
+   "id": "box",
+   "scene": "box",
+   "lines": [
+    {
+     "text": "What makes it work is everything around the device. We call it a business in a box.",
+     "hold": 0.4,
+     "onScreen": true,
+     "measured": 5.496
+    },
+    {
+     "text": "Clinical training: about forty hours of coursework, live cases at our Center of Excellence in Scottsdale, then proctored first cases in your own office.",
+     "hold": 0.4,
+     "onScreen": true,
+     "measured": 11.007
+    },
+    {
+     "text": "Front-desk training, so your team knows how to answer the phone and book the consult.",
+     "say": "Front desk training, so your team knows how to answer the phone and book the consult.",
+     "hold": 0.4,
+     "onScreen": true,
+     "measured": 5.239
+    },
+    {
+     "text": "Ninety days of launch marketing, included, starting as soon as your system is funded.",
+     "hold": 0.4,
+     "onScreen": true,
+     "measured": 5.939
+    },
+    {
+     "text": "And if you need an operator or a medical director, we help you recruit them.",
+     "hold": 0.6,
+     "onScreen": true,
+     "measured": 4.776
+    }
+   ],
+   "start": 153.73333333333332,
+   "dur": 35.4
+  },
+  {
+   "id": "qa",
+   "scene": "qa",
+   "lines": [
+    {
+     "text": "Here are the questions every practice asks.",
+     "hold": 0.4,
+     "onScreen": true,
+     "measured": 2.697
+    },
+    {
+     "text": "Who performs it? Trained NPs, PAs, MDs and DOs. NPs and PAs are our largest group of operators. Scope of practice varies by state, and we’ll check yours.",
+     "hold": 0.5,
+     "onScreen": true,
+     "measured": 12.718
+    },
+    {
+     "text": "Do you need a surgery center? No. You need a treatment room, a trained provider and local anesthesia. Facility rules vary by state.",
+     "hold": 0.5,
+     "onScreen": true,
+     "measured": 9.383
+    },
+    {
+     "text": "Will patients come? We won’t quote you a lead number. We launch your marketing, and we start with the patients you already have.",
+     "hold": 0.5,
+     "onScreen": true,
+     "measured": 7.691
+    },
+    {
+     "text": "Can we guarantee results? No. Results vary by patient, and on the call we’ll show you real cases.",
+     "hold": 0.5,
+     "onScreen": true,
+     "measured": 7.174
+    },
+    {
+     "text": "How do you pay for it? Conventional equipment financing, or an optional investor structure. We’ll walk through both.",
+     "hold": 0.6,
+     "onScreen": true,
+     "measured": 7.736
+    }
+   ],
+   "start": 189.13333333333333,
+   "dur": 51.13333333333333
+  },
+  {
+   "id": "timeline",
+   "scene": "timeline",
+   "lines": [
+    {
+     "text": "From yes to first patients typically takes about five weeks, depending on financing and training availability.",
+     "hold": 0.6,
+     "onScreen": true,
+     "measured": 7.382
+    }
+   ],
+   "start": 240.26666666666665,
+   "dur": 8.733333333333333
+  },
+  {
+   "id": "proof",
+   "scene": "proof",
+   "lines": [
+    {
+     "text": "And don’t just take our word for it. We’ll connect you with practice owners who’ve been running the program for years.",
+     "hold": 0.6,
+     "onScreen": true,
+     "measured": 6.632
+    }
+   ],
+   "start": 248.99999999999997,
+   "dur": 7.966666666666667
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "tail": 2.4,
+   "lines": [
+    {
+     "text": "So here’s what we’ll do today: learn about your practice, then model your case volume, staffing and launch plan.",
+     "hold": 0.4,
+     "measured": 7.266
+    },
+    {
+     "text": "Let’s get started.",
+     "onScreen": true,
+     "measured": 1.284
+    }
+   ],
+   "start": 256.96666666666664,
+   "dur": 12.033333333333333
+  }
+ ],
+ "lines": [
+  {
+   "text": "Hi, I’m Avery Racine with FunSculpting.",
+   "hold": 0.3,
+   "measured": 2.932,
+   "start": 0.5,
+   "end": 3.432,
+   "beat": "hello"
+  },
+  {
+   "text": "Before we talk, here’s the short version of who we are and what we do, so our time together goes to your practice.",
+   "hold": 0.5,
+   "measured": 7.557,
+   "start": 3.7319999999999998,
+   "end": 11.289,
+   "beat": "hello"
+  },
+  {
+   "text": "Most practices already own a device that never got used.",
+   "hold": 0.5,
+   "onScreen": true,
+   "measured": 4.337,
+   "start": 12.549999999999999,
+   "end": 16.887,
+   "beat": "problem"
+  },
+  {
+   "text": "That’s rarely a pricing problem. It’s an implementation problem.",
+   "hold": 0.6,
+   "onScreen": true,
+   "measured": 4.261,
+   "start": 17.387,
+   "end": 21.648,
+   "beat": "problem"
+  },
+  {
+   "text": "FunSculpting is distributed by Inspiring Physicians Worldwide.",
+   "hold": 0.3,
+   "measured": 4.691,
+   "start": 22.983333333333334,
+   "end": 27.674333333333333,
+   "beat": "who"
+  },
+  {
+   "text": "More than five hundred fifty systems are placed, across nine medical specialties.",
+   "hold": 0.5,
+   "onScreen": true,
+   "measured": 5.791,
+   "start": 27.974333333333334,
+   "end": 33.76533333333333,
+   "beat": "who"
+  },
+  {
+   "text": "It’s minimally invasive body contouring, in your own treatment room, under local tumescent anesthesia, with the patient awake.",
+   "hold": 0.4,
+   "measured": 9.058,
+   "start": 35.016666666666666,
+   "end": 44.074666666666666,
+   "beat": "what"
+  },
+  {
+   "text": "A typical abdomen-and-flanks case takes about ninety minutes, performed by a trained NP, PA, MD or DO.",
+   "hold": 0.5,
+   "measured": 8.328,
+   "start": 44.474666666666664,
+   "end": 52.80266666666667,
+   "beat": "what"
+  },
+  {
+   "text": "The technology started with a dermatologist who could no longer make the standard liposuction stroke.",
+   "hold": 0.3,
+   "measured": 6.821,
+   "start": 54.050000000000004,
+   "end": 60.871,
+   "beat": "motion"
+  },
+  {
+   "text": "He worked with engineers on a new motion. After about two hundred iterations, the tip sweeps a volume instead of a line.",
+   "hold": 0.5,
+   "measured": 8.069,
+   "start": 61.17100000000001,
+   "end": 69.24000000000001,
+   "beat": "motion"
+  },
+  {
+   "text": "No heat, no laser, no ultrasound: mechanical motion, infiltration and aspiration.",
+   "hold": 0.4,
+   "onScreen": true,
+   "measured": 6.431,
+   "start": 69.74000000000001,
+   "end": 76.171,
+   "beat": "motion"
+  },
+  {
+   "text": "Most of the industry made the same motion faster. FunSculpting changed the motion itself.",
+   "hold": 0.6,
+   "onScreen": true,
+   "measured": 6.323,
+   "start": 76.57100000000001,
+   "end": 82.894,
+   "beat": "motion"
+  },
+  {
+   "text": "You own the system. No activation cards, no applicators to buy, and no per-use fee.",
+   "hold": 0.4,
+   "measured": 6.385,
+   "start": 84.25,
+   "end": 90.635,
+   "beat": "own"
+  },
+  {
+   "text": "Disposables run about $250 a case, and the technology carries a two-year warranty.",
+   "say": "Disposables run about two hundred fifty dollars a case, and the technology carries a two year warranty.",
+   "hold": 0.5,
+   "measured": 7.218,
+   "start": 91.035,
+   "end": 98.253,
+   "beat": "own"
+  },
+  {
+   "text": "Here’s the math, as an illustration. A typical case is $6,500. An example equipment payment is about $4,400 a month.",
+   "say": "Here’s the math, as an illustration. A typical case is sixty five hundred dollars. An example equipment payment is about forty four hundred a month.",
+   "hold": 0.4,
+   "measured": 10.717,
+   "start": 99.56666666666668,
+   "end": 110.28366666666668,
+   "beat": "math"
+  },
+  {
+   "text": "One case a month covers that payment: covered, not profited.",
+   "hold": 0.4,
+   "measured": 4.052,
+   "start": 110.68366666666668,
+   "end": 114.73566666666667,
+   "beat": "math"
+  },
+  {
+   "text": "Two cases leave about $8,100. Four, about $20,600.",
+   "say": "Two cases leave about eighty one hundred. Four, about twenty thousand six hundred.",
+   "hold": 0.4,
+   "measured": 5.762,
+   "start": 115.13566666666668,
+   "end": 120.89766666666668,
+   "beat": "math"
+  },
+  {
+   "text": "That’s before labor, marketing, facility and other overhead, and your terms will vary.",
+   "hold": 0.4,
+   "onScreen": true,
+   "measured": 5.885,
+   "start": 121.29766666666669,
+   "end": 127.18266666666669,
+   "beat": "math"
+  },
+  {
+   "text": "High ticket, low volume. You don’t need hundreds of patients. You need a handful.",
+   "hold": 0.6,
+   "onScreen": true,
+   "measured": 5.602,
+   "start": 127.58266666666668,
+   "end": 133.1846666666667,
+   "beat": "math"
+  },
+  {
+   "text": "Your first patients are often already on your schedule.",
+   "hold": 0.3,
+   "onScreen": true,
+   "measured": 3.456,
+   "start": 134.54999999999998,
+   "end": 138.00599999999997,
+   "beat": "patients"
+  },
+  {
+   "text": "Weight-loss and GLP-1 patients are the most common starting point: they’ve lost the weight, and stubborn areas remain.",
+   "say": "Weight loss and G L P one patients are the most common starting point. They’ve lost the weight, and stubborn areas remain.",
+   "hold": 0.4,
+   "measured": 8.746,
+   "start": 138.30599999999998,
+   "end": 147.052,
+   "beat": "patients"
+  },
+  {
+   "text": "Med spas, hormone clinics and primary care practices add it the same way.",
+   "hold": 0.5,
+   "onScreen": true,
+   "measured": 5.384,
+   "start": 147.452,
+   "end": 152.836,
+   "beat": "patients"
+  },
+  {
+   "text": "What makes it work is everything around the device. We call it a business in a box.",
+   "hold": 0.4,
+   "onScreen": true,
+   "measured": 5.496,
+   "start": 154.08333333333331,
+   "end": 159.57933333333332,
+   "beat": "box"
+  },
+  {
+   "text": "Clinical training: about forty hours of coursework, live cases at our Center of Excellence in Scottsdale, then proctored first cases in your own office.",
+   "hold": 0.4,
+   "onScreen": true,
+   "measured": 11.007,
+   "start": 159.97933333333333,
+   "end": 170.98633333333333,
+   "beat": "box"
+  },
+  {
+   "text": "Front-desk training, so your team knows how to answer the phone and book the consult.",
+   "say": "Front desk training, so your team knows how to answer the phone and book the consult.",
+   "hold": 0.4,
+   "onScreen": true,
+   "measured": 5.239,
+   "start": 171.38633333333334,
+   "end": 176.62533333333334,
+   "beat": "box"
+  },
+  {
+   "text": "Ninety days of launch marketing, included, starting as soon as your system is funded.",
+   "hold": 0.4,
+   "onScreen": true,
+   "measured": 5.939,
+   "start": 177.02533333333335,
+   "end": 182.96433333333334,
+   "beat": "box"
+  },
+  {
+   "text": "And if you need an operator or a medical director, we help you recruit them.",
+   "hold": 0.6,
+   "onScreen": true,
+   "measured": 4.776,
+   "start": 183.36433333333335,
+   "end": 188.14033333333336,
+   "beat": "box"
+  },
+  {
+   "text": "Here are the questions every practice asks.",
+   "hold": 0.4,
+   "onScreen": true,
+   "measured": 2.697,
+   "start": 189.48333333333332,
+   "end": 192.18033333333332,
+   "beat": "qa"
+  },
+  {
+   "text": "Who performs it? Trained NPs, PAs, MDs and DOs. NPs and PAs are our largest group of operators. Scope of practice varies by state, and we’ll check yours.",
+   "hold": 0.5,
+   "onScreen": true,
+   "measured": 12.718,
+   "start": 192.58033333333333,
+   "end": 205.29833333333332,
+   "beat": "qa"
+  },
+  {
+   "text": "Do you need a surgery center? No. You need a treatment room, a trained provider and local anesthesia. Facility rules vary by state.",
+   "hold": 0.5,
+   "onScreen": true,
+   "measured": 9.383,
+   "start": 205.79833333333332,
+   "end": 215.18133333333333,
+   "beat": "qa"
+  },
+  {
+   "text": "Will patients come? We won’t quote you a lead number. We launch your marketing, and we start with the patients you already have.",
+   "hold": 0.5,
+   "onScreen": true,
+   "measured": 7.691,
+   "start": 215.68133333333333,
+   "end": 223.37233333333333,
+   "beat": "qa"
+  },
+  {
+   "text": "Can we guarantee results? No. Results vary by patient, and on the call we’ll show you real cases.",
+   "hold": 0.5,
+   "onScreen": true,
+   "measured": 7.174,
+   "start": 223.87233333333333,
+   "end": 231.04633333333334,
+   "beat": "qa"
+  },
+  {
+   "text": "How do you pay for it? Conventional equipment financing, or an optional investor structure. We’ll walk through both.",
+   "hold": 0.6,
+   "onScreen": true,
+   "measured": 7.736,
+   "start": 231.54633333333334,
+   "end": 239.28233333333333,
+   "beat": "qa"
+  },
+  {
+   "text": "From yes to first patients typically takes about five weeks, depending on financing and training availability.",
+   "hold": 0.6,
+   "onScreen": true,
+   "measured": 7.382,
+   "start": 240.61666666666665,
+   "end": 247.99866666666665,
+   "beat": "timeline"
+  },
+  {
+   "text": "And don’t just take our word for it. We’ll connect you with practice owners who’ve been running the program for years.",
+   "hold": 0.6,
+   "onScreen": true,
+   "measured": 6.632,
+   "start": 249.34999999999997,
+   "end": 255.98199999999997,
+   "beat": "proof"
+  },
+  {
+   "text": "So here’s what we’ll do today: learn about your practice, then model your case volume, staffing and launch plan.",
+   "hold": 0.4,
+   "measured": 7.266,
+   "start": 257.31666666666666,
+   "end": 264.5826666666667,
+   "beat": "close"
+  },
+  {
+   "text": "Let’s get started.",
+   "onScreen": true,
+   "measured": 1.284,
+   "start": 264.98266666666666,
+   "end": 266.26666666666665,
+   "beat": "close"
+  }
+ ],
+ "total": 269
+}

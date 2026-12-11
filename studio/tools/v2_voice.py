@@ -2,6 +2,10 @@
 release). Clearly a placeholder: the films show "Scratch AI voice" on screen while this voice is in the mix.
 
   python3 tools/v2_voice.py NAM2 ACC2        # synth every line, measure it, re-time the cut, assemble the VO stem
+  V2_VO_DIR=recordings/PRE python3 tools/v2_voice.py PRE
+      # use real recordings instead: one file per numbered line (1.m4a, 02.wav, line_3.mp3 … any audio type;
+      # the first number in the name is the line number from docs/v2/05_PRE_SCRIPT.md). Each take is polished by
+      # tools/voice_polish.py, trimmed, measured, and the cut re-times to it. Missing lines fall back to the scratch voice.
 
 Steps per film:
   1. synthesise each script line (Line.say if given, else Line.text) to tts/out/<FILM>/NN.wav, trimmed of silence
@@ -21,8 +25,8 @@ from scipy.signal import resample_poly
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TTS = os.path.join(ROOT, 'tts')
 VOICE = os.environ.get('V2_VOICE', 'am_michael')
-SPEEDS = {'NAM2': 0.86, 'ACC2': 0.80}  # per film: the origin film's short lines read fast otherwise
-DIR = {'NAM2': 'nam2', 'ACC2': 'acc2'}
+SPEEDS = {'NAM2': 0.86, 'ACC2': 0.80, 'PRE': 0.86}  # per film: the origin film's short lines read fast otherwise
+DIR = {'NAM2': 'nam2', 'ACC2': 'acc2', 'PRE': 'pre'}
 
 
 def export():
@@ -51,6 +55,21 @@ def trim(x, sr, thr=0.012, max_pause=0.32):
     return x[keep]
 
 
+def recorded(i):
+    """Polished 48 kHz mono take for line i (0-based) from $V2_VO_DIR, or None."""
+    import re, tempfile
+    d = os.environ.get('V2_VO_DIR')
+    if not d: return None
+    for f in sorted(os.listdir(d)):
+        m = re.search(r'(\d+)', f)
+        if m and int(m.group(1)) == i + 1:
+            out = os.path.join(tempfile.mkdtemp(), 'p.wav')
+            subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'voice_polish.py'), os.path.join(d, f), out], check=True, stdout=subprocess.DEVNULL)
+            y, sr = sf.read(out, dtype='float32')
+            return trim(y if y.ndim == 1 else y.mean(1), sr, thr=0.02, max_pause=0.6)
+    return None
+
+
 def main(films):
     from kokoro_onnx import Kokoro
     k = Kokoro(os.path.join(TTS, 'kokoro-v1.0.onnx'), os.path.join(TTS, 'voices-v1.0.bin'))
@@ -60,9 +79,11 @@ def main(films):
         od = os.path.join(TTS, 'out', film); os.makedirs(od, exist_ok=True)
         measured, clips = {}, []
         for i, l in enumerate(tl['lines']):
-            s, sr = k.create(l.get('say') or l['text'], voice=VOICE, speed=SPEEDS[film], lang='en-us')
-            s = trim(np.asarray(s, np.float32), sr)
-            y = resample_poly(s, 2, 1) if sr == 24000 else s   # -> 48 kHz
+            y = recorded(i)
+            if y is None:
+                s, sr = k.create(l.get('say') or l['text'], voice=VOICE, speed=SPEEDS[film], lang='en-us')
+                s = trim(np.asarray(s, np.float32), sr)
+                y = resample_poly(s, 2, 1) if sr == 24000 else s   # -> 48 kHz
             sf.write(os.path.join(od, f'{i:02}.wav'), y, 48000)
             measured[l['text']] = round(len(y) / 48000, 3)
             clips.append(y)

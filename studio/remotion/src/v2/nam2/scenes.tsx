@@ -12,7 +12,7 @@ import {BOX, ECON, econRows} from './script';
 const money = (n: number) => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US');
 
 /** Big type block: kicker (accent, small caps-free), hero line, support line. */
-const Big: React.FC<{at: number; kicker?: string; hero: React.ReactNode; support?: React.ReactNode; supportAt?: number; out?: number;
+export const Big: React.FC<{at: number; kicker?: string; hero: React.ReactNode; support?: React.ReactNode; supportAt?: number; out?: number;
   heroSize?: number; align?: 'left' | 'center'; dark?: boolean}> = ({at, kicker, hero, support, supportAt, out, heroSize = 112, align = 'left', dark}) => {
   const {px} = usePx();
   const ink = dark ? K.white : K.charcoal;
@@ -33,6 +33,7 @@ const ICONS: Record<string, string[]> = {
   phone: ['M30 10 h40 a6 6 0 0 1 6 6 v68 a6 6 0 0 1 -6 6 h-40 a6 6 0 0 1 -6 -6 v-68 a6 6 0 0 1 6 -6 Z', 'M42 18 h16', 'M44 80 h12',
     'M36 38 h28', 'M36 48 h20', 'M36 58 h24'],
   doc: ['M24 8 h36 l18 18 v66 h-54 Z', 'M60 8 v18 h18', 'M34 44 h32', 'M34 54 h32', 'M34 64 h20', 'M50 80 l6 6 l12 -14'],
+  people: ['M36 40 a12 12 0 1 0 0.1 0 Z', 'M14 84 c0 -16 10 -26 22 -26 c12 0 22 10 22 26', 'M70 36 a10 10 0 1 0 0.1 0 Z', 'M62 58 c12 -4 26 6 26 24'],
   mega: ['M14 42 v18 h12 l40 18 v-54 l-40 18 Z', 'M26 60 l6 24 h10 l-4 -22', 'M78 38 c6 4 6 22 0 26', 'M86 30 c10 8 10 34 0 42'],
 };
 export const Icon: React.FC<{name: string; at: number; size: number; color?: string; draw?: number}> = ({name, at, size, color = K.charcoal, draw = 0.9}) => {
