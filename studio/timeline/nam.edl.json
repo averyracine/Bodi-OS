@@ -1,0 +1,271 @@
+{
+ "cut15": [
+  {
+   "scene": "lightOn",
+   "dur": 3.6,
+   "props": {
+    "cut": true
+   }
+  },
+  {
+   "scene": "ignition",
+   "in": 1,
+   "dur": 1.6
+  },
+  {
+   "scene": "reveal",
+   "in": 1.6,
+   "dur": 3
+  },
+  {
+   "scene": "system",
+   "dur": 2.8,
+   "props": {
+    "mode": "flash"
+   }
+  },
+  {
+   "scene": "revisited",
+   "in": 3.1,
+   "dur": 1.9
+  },
+  {
+   "scene": "endCard",
+   "in": 0.2,
+   "dur": 2.1
+  }
+ ],
+ "cut30_A": [
+  {
+   "scene": "lightOn",
+   "dur": 3.7,
+   "props": {
+    "cut": true
+   }
+  },
+  {
+   "scene": "covered",
+   "dur": 3.9,
+   "props": {
+    "cut": true
+   }
+  },
+  {
+   "scene": "ignition",
+   "in": 0.6,
+   "dur": 2.4
+  },
+  {
+   "scene": "reveal",
+   "in": 0.8,
+   "dur": 5
+  },
+  {
+   "scene": "system",
+   "dur": 5,
+   "props": {
+    "mode": "fast"
+   }
+  },
+  {
+   "scene": "economics",
+   "in": 1.1,
+   "dur": 4.2
+  },
+  {
+   "scene": "revisited",
+   "in": 3.1,
+   "dur": 2.8
+  },
+  {
+   "scene": "endCard",
+   "dur": 3
+  }
+ ],
+ "cut30_B": [
+  {
+   "scene": "schedule",
+   "in": 0.6,
+   "dur": 3.7,
+   "props": {
+    "cut": true
+   }
+  },
+  {
+   "scene": "covered",
+   "dur": 3.9,
+   "props": {
+    "cut": true
+   }
+  },
+  {
+   "scene": "ignition",
+   "in": 0.6,
+   "dur": 2.4
+  },
+  {
+   "scene": "reveal",
+   "in": 0.8,
+   "dur": 5
+  },
+  {
+   "scene": "system",
+   "dur": 5,
+   "props": {
+    "mode": "fast"
+   }
+  },
+  {
+   "scene": "economics",
+   "in": 1.1,
+   "dur": 4.2
+  },
+  {
+   "scene": "revisited",
+   "in": 3.1,
+   "dur": 2.8
+  },
+  {
+   "scene": "endCard",
+   "dur": 3
+  }
+ ],
+ "cut30_C": [
+  {
+   "scene": "hookRoom",
+   "dur": 3.7
+  },
+  {
+   "scene": "covered",
+   "dur": 3.9,
+   "props": {
+    "cut": true
+   }
+  },
+  {
+   "scene": "ignition",
+   "in": 0.6,
+   "dur": 2.4
+  },
+  {
+   "scene": "reveal",
+   "in": 0.8,
+   "dur": 5
+  },
+  {
+   "scene": "system",
+   "dur": 5,
+   "props": {
+    "mode": "fast"
+   }
+  },
+  {
+   "scene": "economics",
+   "in": 1.1,
+   "dur": 4.2
+  },
+  {
+   "scene": "revisited",
+   "in": 3.1,
+   "dur": 2.8
+  },
+  {
+   "scene": "endCard",
+   "dur": 3
+  }
+ ],
+ "cut30_D": [
+  {
+   "scene": "hookPrice",
+   "dur": 3.7
+  },
+  {
+   "scene": "covered",
+   "dur": 3.9,
+   "props": {
+    "cut": true
+   }
+  },
+  {
+   "scene": "ignition",
+   "in": 0.6,
+   "dur": 2.4
+  },
+  {
+   "scene": "reveal",
+   "in": 0.8,
+   "dur": 5
+  },
+  {
+   "scene": "system",
+   "dur": 5,
+   "props": {
+    "mode": "fast"
+   }
+  },
+  {
+   "scene": "economics",
+   "in": 1.1,
+   "dur": 4.2
+  },
+  {
+   "scene": "revisited",
+   "in": 3.1,
+   "dur": 2.8
+  },
+  {
+   "scene": "endCard",
+   "dur": 3
+  }
+ ],
+ "master": [
+  {
+   "scene": "lightOn",
+   "dur": 4
+  },
+  {
+   "scene": "schedule",
+   "dur": 5
+  },
+  {
+   "scene": "overhead",
+   "dur": 5
+  },
+  {
+   "scene": "lateNight",
+   "dur": 6
+  },
+  {
+   "scene": "covered",
+   "dur": 4
+  },
+  {
+   "scene": "ignition",
+   "dur": 3
+  },
+  {
+   "scene": "reveal",
+   "dur": 8
+  },
+  {
+   "scene": "amplitude",
+   "dur": 6
+  },
+  {
+   "scene": "system",
+   "dur": 15
+  },
+  {
+   "scene": "economics",
+   "dur": 8
+  },
+  {
+   "scene": "revisited",
+   "dur": 6
+  },
+  {
+   "scene": "endCard",
+   "dur": 6
+  }
+ ]
+}

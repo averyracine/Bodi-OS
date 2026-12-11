@@ -1,0 +1,186 @@
+{
+ "beats": [
+  {
+   "id": "crash",
+   "scene": "crash",
+   "lead": 0.6,
+   "min": 9.4,
+   "lines": [
+    {
+     "text": "According to the company’s account, a dermatologist was badly hurt in a car accident on the Autobahn.",
+     "measured": 7.798
+    }
+   ],
+   "start": 0,
+   "dur": 9.4
+  },
+  {
+   "id": "grip",
+   "scene": "grip",
+   "min": 7,
+   "lines": [
+    {
+     "text": "Afterward, he could barely make the back-and-forth stroke liposuction depends on.",
+     "say": "Afterward, he could barely make the back and forth stroke that liposuction depends on.",
+     "measured": 6.166
+    },
+    {
+     "text": "He was facing the loss of his practice.",
+     "hold": 0.6,
+     "measured": 2.673
+    }
+   ],
+   "start": 9.4,
+   "dur": 10.5
+  },
+  {
+   "id": "question",
+   "scene": "question",
+   "lead": 0.5,
+   "min": 7,
+   "tail": 1,
+   "lines": [
+    {
+     "text": "So he asked engineers: could a machine do what his hand used to do?",
+     "onScreen": true,
+     "measured": 4.847
+    }
+   ],
+   "start": 19.9,
+   "dur": 7
+  },
+  {
+   "id": "design",
+   "scene": "design",
+   "min": 18,
+   "tail": 1.4,
+   "lines": [
+    {
+     "text": "By hand, the cannula travels back and forth, two to four inches a stroke.",
+     "hold": 1,
+     "measured": 5.729
+    },
+    {
+     "text": "The engineers went through close to two hundred designs.",
+     "hold": 0.6,
+     "measured": 4.05
+    },
+    {
+     "text": "The result: a handpiece that adds its own small, fast motion at the cannula tip.",
+     "hold": 1,
+     "measured": 6.343
+    },
+    {
+     "text": "That idea became FunSculpting.",
+     "say": "That idea became Fun Sculpting.",
+     "measured": 2.391
+    }
+   ],
+   "start": 26.9,
+   "dur": 23.166666666666668
+  },
+  {
+   "id": "close",
+   "scene": "close",
+   "tail": 2.4,
+   "lines": [
+    {
+     "text": "See the device, and walk through how the service would fit your practice.",
+     "hold": 0.5,
+     "onScreen": true,
+     "measured": 4.902
+    },
+    {
+     "text": "Book a Practice Growth Call.",
+     "onScreen": true,
+     "measured": 2.055
+    }
+   ],
+   "start": 50.06666666666666,
+   "dur": 10.533333333333333
+  }
+ ],
+ "lines": [
+  {
+   "text": "According to the company’s account, a dermatologist was badly hurt in a car accident on the Autobahn.",
+   "measured": 7.798,
+   "start": 0.6,
+   "end": 8.398,
+   "beat": "crash"
+  },
+  {
+   "text": "Afterward, he could barely make the back-and-forth stroke liposuction depends on.",
+   "say": "Afterward, he could barely make the back and forth stroke that liposuction depends on.",
+   "measured": 6.166,
+   "start": 9.75,
+   "end": 15.916,
+   "beat": "grip"
+  },
+  {
+   "text": "He was facing the loss of his practice.",
+   "hold": 0.6,
+   "measured": 2.673,
+   "start": 16.236,
+   "end": 18.909,
+   "beat": "grip"
+  },
+  {
+   "text": "So he asked engineers: could a machine do what his hand used to do?",
+   "onScreen": true,
+   "measured": 4.847,
+   "start": 20.4,
+   "end": 25.247,
+   "beat": "question"
+  },
+  {
+   "text": "By hand, the cannula travels back and forth, two to four inches a stroke.",
+   "hold": 1,
+   "measured": 5.729,
+   "start": 27.25,
+   "end": 32.979,
+   "beat": "design"
+  },
+  {
+   "text": "The engineers went through close to two hundred designs.",
+   "hold": 0.6,
+   "measured": 4.05,
+   "start": 33.979,
+   "end": 38.028999999999996,
+   "beat": "design"
+  },
+  {
+   "text": "The result: a handpiece that adds its own small, fast motion at the cannula tip.",
+   "hold": 1,
+   "measured": 6.343,
+   "start": 38.629,
+   "end": 44.971999999999994,
+   "beat": "design"
+  },
+  {
+   "text": "That idea became FunSculpting.",
+   "say": "That idea became Fun Sculpting.",
+   "measured": 2.391,
+   "start": 45.971999999999994,
+   "end": 48.36299999999999,
+   "beat": "design"
+  },
+  {
+   "text": "See the device, and walk through how the service would fit your practice.",
+   "hold": 0.5,
+   "onScreen": true,
+   "measured": 4.902,
+   "start": 50.416666666666664,
+   "end": 55.318666666666665,
+   "beat": "close"
+  },
+  {
+   "text": "Book a Practice Growth Call.",
+   "onScreen": true,
+   "measured": 2.055,
+   "start": 55.818666666666665,
+   "end": 57.873666666666665,
+   "beat": "close"
+  }
+ ],
+ "total": 60.599999999999994
+}

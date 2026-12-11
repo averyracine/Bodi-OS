@@ -1,0 +1,38 @@
+{
+  "id": "not-another-machine",
+  "title": "Not Another Machine",
+  "fps": 30,
+  "duration": 76,
+  "scenes": [
+    {"id": "lightOn",    "start": 0.0,  "end": 4.0,  "audio": "Silence, then a ballast clunk and flicker ticks; mains hum and cold room tone. No music."},
+    {"id": "schedule",   "start": 4.0,  "end": 9.0,  "audio": "Room tone carries over. Soft relay clicks as each slot goes dark. Low D pad enters, very quiet."},
+    {"id": "overhead",   "start": 9.0,  "end": 14.0, "audio": "Clock-like pulse at 80 bpm. Single low piano D repeating. Pad thickens."},
+    {"id": "lateNight",  "start": 14.0, "end": 20.0, "audio": "Pulse continues; laptop fan hiss; the pulse quickens, then everything cuts at 19.9."},
+    {"id": "covered",    "start": 20.0, "end": 24.0, "audio": "Room tone only. Ballast off-clunk at 22.8, then 1.2 s of near-silence."},
+    {"id": "ignition",   "start": 24.0, "end": 27.0, "audio": "Reverse-swell riser 23.4 to 25.0; sub impact plus wide piano chord at 25.0; filament shimmer."},
+    {"id": "reveal",     "start": 27.0, "end": 35.0, "audio": "Warm pad (D major colour). Piano motif. Soft servo glide as the light blade sweeps."},
+    {"id": "amplitude",  "start": 35.0, "end": 41.0, "audio": "Mechanical oscillation in tempo; pad continues; small ticks on labels."},
+    {"id": "notThePoint","start": 41.0, "end": 45.0, "audio": "Music drops to pad only; air. One low string note."},
+    {"id": "system",     "start": 45.0, "end": 56.0, "audio": "Pillar rises on a low-tom/sub pulse every 1.4 s; strings build; ring-close shimmer at 54.6."},
+    {"id": "economics",  "start": 56.0, "end": 64.0, "audio": "Rhythmic bed at full width; counter ticks as numbers settle; sustained."},
+    {"id": "revisited",  "start": 64.0, "end": 70.0, "audio": "Breakdown to piano and pad; resolution chord at 67.4 under the closing line."},
+    {"id": "endCard",    "start": 70.0, "end": 76.0, "audio": "Tail of chord, final soft low hit at 70.3 on the logo, decays to room tone."}
+  ],
+  "hits": [
+    {"t": 0.6,  "type": "ballastOn"},
+    {"t": 22.8, "type": "ballastOff"},
+    {"t": 25.0, "type": "impact", "gain": 1.0},
+    {"t": 45.6, "type": "pillar"}, {"t": 47.0, "type": "pillar"}, {"t": 48.4, "type": "pillar"},
+    {"t": 49.8, "type": "pillar"}, {"t": 51.2, "type": "pillar"}, {"t": 52.6, "type": "pillar"},
+    {"t": 54.6, "type": "shimmer"},
+    {"t": 56.0, "type": "impact", "gain": 0.6},
+    {"t": 67.4, "type": "resolve"},
+    {"t": 70.3, "type": "impact", "gain": 0.45}
+  ],
+  "pricing": [
+    {"label": "Abdomen & flanks", "value": 6500},
+    {"label": "Comprehensive fat transfer", "value": 12000},
+    {"label": "Select regenerative offerings", "value": 10000}
+  ],
+  "pillars": ["Technology", "Provider training", "Staff training", "Marketing", "Patient acquisition", "Launch support"]
+}
